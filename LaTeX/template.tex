@@ -186,11 +186,11 @@ $^{6}$ \quad Institute of Technology and Engineering, Forschungszentrum Jülich,
 
 % Abstract (Do not insert blank lines, i.e. \\)
 \abstract{
-Research institutions often maintain large collections of scientific papers and technical documents that staff need to search and query. However, processing these documents with cloud-hosted Large Language Models (LLMs) raises concerns about privacy, confidentiality, and cost. Retrieval-Augmented Generation (RAG) can ground model responses in retrieved documents and help reduce hallucinations. However, retrieving relevant information from large document collections remains challenging, particularly when documents lack concise summaries that can support semantic retrieval. It is therefore important to investigate whether locally deployed LLMs can generate summaries of sufficient quality to support accurate document retrieval.
-To address this gap, we propose a RAG-based knowledge base that uses an abstract-first retrieval approach and relies on locally served language models. Three locally deployed LLMs (Mixtral-Instruct-7B, Qwen3-VL-8B-Instruct and Meta-Llama-3.1-8B-Instruct) were used to generate abstracts through LM Studio's REST API. The generated abstracts were assessed against reference abstracts from a subset of the arXiv dataset using BLEU, ROUGE, and BERTScore. 
+Research institutions often maintain large collections of scientific papers and technical documents that staff need to search and query. However, processing these documents with cloud-hosted Large Language Models (LLMs) raises concerns about privacy, confidentiality, and cost. Retrieval-Augmented Generation (RAG) can ground model responses in retrieved documents and help reduce hallucinations. However, retrieving relevant information from large document collections remains challenging, particularly when documents lack concise summaries that can support semantic retrieval. It is therefore important to investigate whether local LLMs can generate summaries of sufficient quality to support accurate document retrieval.
+To address this gap, we propose a RAG-based knowledge base that uses an abstract-first retrieval approach and relies on local LLMs. Three local LLMs (Mixtral-Instruct-7B, Qwen3-VL-8B-Instruct and Meta-Llama-3.1-8B-Instruct) were used to generate abstracts through LM Studio's REST API. The generated abstracts were assessed against original abstracts from a subset of the arXiv dataset using BLEU, ROUGE, and BERTScore. 
 \commentGN{Across the comparative and ablation studies, Llama-3.1-8B achieved the best overall results in abstract generation under the evaluated deployment configurations. 
 All models ran on local hardware without API fees; Llama-3.1-8B needed 29.5~s per abstract on a laptop GPU, and scoring one evaluation question took a median of 3.3~min on a single T4 GPU.}
-Based on these results, we developed a RAG-based knowledge base that indexes paper abstracts in a separate vector database (VDB) and uses semantic search to retrieve relevant documents. We evaluated the system using the Retrieval-Augmented Generation Assessment (RAGAS) framework, with a local LLM (Qwen2.5-14B) as the evaluation judge. The evaluation used 80 synthetic questions and their reference answers, generated from the source abstracts. Each question was checked against its source abstract and further reviewed by a human annotator. Twenty-eight questions (35.0\%) were excluded, mostly because they were too general to identify a single document. For the remaining 52 questions, the system achieved a faithfulness score of 0.892, answer correctness of 0.689, context precision of 0.935, and context recall of 0.753.It also ranked the correct abstract first for 94.2\% of the valid questions. \add{In a retrieval comparison with the same questions and embedding model, the generated abstracts found the source paper within the top 20 as often as the original author abstracts (all valid questions) and slightly more often than full-text chunks (96.2\%), while needing about 20 times fewer vectors than the full text.} These findings indicate that abstract-first retrieval with locally served models can support accurate document retrieval. They also highlight the need to validate synthetic questions before using them to assess RAG performance.
+Based on these results, we developed a RAG-based knowledge base that indexes paper abstracts in a separate VDB and uses semantic search to retrieve relevant documents. We evaluated the system using the Retrieval-Augmented Generation Assessment (RAGAS) framework, with a local LLM (Qwen2.5-14B) as the evaluation judge. The evaluation used 80 synthetic questions and their reference answers, generated from the source abstracts. Each question was checked against its source abstract and further reviewed by a human annotator. Twenty-eight questions (35.0\%) were excluded, mostly because they were too general to identify a single document. For the remaining 52 questions, the system achieved a faithfulness score of 0.892, answer correctness of 0.689, context precision of 0.935, and context recall of 0.753. It also ranked the correct abstract first for 94.2\% of the valid questions. \add{In a retrieval comparison with the same questions and embedding model, the generated abstracts found the source paper within the top 20 as often as the original author abstracts (all valid questions) and slightly more often than full-text chunks (96.2\%), while needing about 20 times fewer vectors than the full text.} These findings indicate that abstract-first retrieval with locally served models can support accurate document retrieval. They also highlight the need to validate synthetic questions before using them to assess RAG performance.
 }
 
 % \abstract{
@@ -210,10 +210,10 @@ Based on these results, we developed a RAG-based knowledge base that indexes pap
 % %%
 % To address this gap, we propose a RAG-based knowledge base that employs an ``abstract-first retrieval'' methodology and operates entirely on local infrastructure.
 % % NK change 1: grammar ("we apply ... are utilized"); reviewer comment 16
-% Three locally deployed LLMs (Mixtral-Instruct-7B, Qwen3-VL-8B-Instruct and
+% Three local LLMs (Mixtral-Instruct-7B, Qwen3-VL-8B-Instruct and
 % Meta-Llama-3.1-8B-Instruct) were used to generate the abstracts through LM Studio's
 % REST API.
-% The quality of the generated abstracts was assessed against the gold-standard
+% The quality of the generated abstracts was assessed against the original abstracts
 % abstracts (a subset of the arXiv dataset) using BLEU, ROUGE, and BERTScore metrics.
 % % NK change 2: comma splice; reviewer comment 16
 % %%
@@ -222,7 +222,7 @@ Based on these results, we developed a RAG-based knowledge base that indexes pap
 % %%
 % Based on these results, we developed a RAG-based KB system that adopts an abstract-first
 % retrieval method. This method indexes paper abstracts and prioritizes semantic searches
-% within a separate vector database (VDB) of abstracts in secure settings.
+% within a separate VDB of abstracts in secure settings.
 % % NK change 3: add evaluation results, remove design statement; reviewer comments 1, 14, 15
 % Finally, we evaluated the RAG system with the Retrieval Augmented Generation
 % Assessment (RAGAS) framework, using a local LLM (Qwen2.5-14B) as the judge, on 80 questions
@@ -237,7 +237,7 @@ Based on these results, we developed a RAG-based knowledge base that indexes pap
 % be validated before RAG performance can be assessed reliably.
 % }
 
-%\abstract{This study evaluates locally deployed Large Language Models (LLMs) for generating research abstracts using LM Studio, an offline framework for running open-source models. We address the need for privacy-preserving and cost-effective text generation in academic research environments. We developed a benchmarking pipeline to evaluate three instruction-tuned models—Qwen 3 8B, LLaMA-3.1 8B, and Mixtral 8×7B—using 200 Computer Science and Machine Learning papers from arXiv. Using LM Studio's OpenAI-compatible API, we generated abstracts locally and assessed their quality against gold-standard abstracts using BLEU, ROUGE, and BERTScore metrics. Results show that all models produce coherent and contextually relevant summaries, with Qwen 3 8B achieving the best balance between conciseness and semantic fidelity. Our experiments confirm that local LLMs can match the performance of cloud-based systems while maintaining data security and hardware control. These findings demonstrate that LM Studio provides a practical platform for reproducible text generation research and enables comparative studies on model efficiency and output quality in academic applications.}
+%\abstract{This study evaluates locally deployed Large Language Models (LLMs) for generating research abstracts using LM Studio, an offline framework for running open-source models. We address the need for privacy-preserving and cost-effective text generation in academic research environments. We developed a benchmarking pipeline to evaluate three instruction-tuned models—Qwen 3 8B, LLaMA-3.1 8B, and Mixtral 8×7B—using 200 Computer Science and Machine Learning papers from arXiv. Using LM Studio's OpenAI-compatible API, we generated abstracts locally and assessed their quality against original abstracts abstracts using BLEU, ROUGE, and BERTScore metrics. Results show that all models produce coherent and contextually relevant summaries, with Qwen 3 8B achieving the best balance between conciseness and semantic fidelity. Our experiments confirm that local LLMs can match the performance of cloud-based systems while maintaining data security and hardware control. These findings demonstrate that LM Studio provides a practical platform for reproducible text generation research and enables comparative studies on model efficiency and output quality in academic applications.}
 
 % Keywords
 \keyword{Large Language Models (LLMs); Local LLMs; Text Generation; Text Summarization; Evaluation Metrics; BLEU; ROUGE-L; BERTScore; Vector Database; RAG; RAGAS} 
@@ -321,36 +321,36 @@ Large language models (LLMs) have been described by \citet{brousseau2025llms} as
 A promising approach to mitigate these limitations is Retrieval-Augmented Generation (RAG), which grounds the answers of an LLM in documents retrieved from an external collection ~\citep{lewis2020retrieval}.
 RAG can be integrated with both closed-source and open-source LLMs.
 %LLMs fall into two main categories: (i) closed-source LLMs, which are hosted on the cloud; and (ii) open-source LLMs, which are hosted on local machines.
-Although cloud-based LLMs dominate today, sending private documents to them raises confidentiality concerns ~\citep{yao2024survey,krutli2025augmenting}.Recently, several tools have emerged to make local inference possible, such as LM Studio and Ollama.
-%DEL%This paper investigates the use of lightweight and locally deployed LLMs to create a RAG-based knowledge base (KB) system from academic institutional documents and project archives.
+Although cloud-based LLMs dominate today, sending private documents to them raises confidentiality concerns ~\citep{yao2024survey,krutli2025augmenting}. Recently, several tools have emerged to make local inference possible, such as LM Studio\footnote{\url{https://lmstudio.ai}} and Ollama\footnote{\url{https://ollama.com}}.
+%DEL%This paper investigates the use of local LLMs to create a RAG-based knowledge base (KB) system from academic institutional documents and project archives.
 
 Managing long-term research projects in large enterprise environments often leads to stacks of information. A prime motivating example of this case can be seen at the Institute of Technology and Engineering (ITE), at Forschungszentrum Jülich.
 There, a vast amount of historical project files has become practically inaccessible.
 %DEL:%\commentRed{ We participate in, oversee, and manage long-term research projects. As a result, in some cases, we have project's folder containing few thousands of files in various formats. This equates to a large number of files in total (approx. 219k in PDF format only), but without any search criteria applied.}
-Knowledge-base systems (KBSs) can provide effective solutions to make these documents searchable.
-KBSs are typically data-driven.
-However, the emergence of RAG techniques makes it feasible to build RAG-based KBS.
+Knowledge bases (KBs) can make these documents searchable.
+With RAG, a KB can retrieve the documents relevant to a query and use them to ground the answer of an LLM; we refer to such a system as a RAG-based KB.
 %Furthermore, most of the files lack a documentation summary (or abstract), hindering methods like abstract-first retrieval \cite{aytar2024retrieval}.
 %\commentRed{DEL: Consequently, this makes the search for documents from past projects like searching a needle in a haystack.}
-RAG-based KBS employs different retrieval strategies, such as abstract-first retrieval \cite{aytar2024retrieval} and small-to-big retrieval.
+A RAG-based KB can use different retrieval strategies, such as abstract-first retrieval \cite{aytar2024retrieval} and small-to-big retrieval.
 Abstract-first retrieval requires a summary or an abstract for every document; however, in an institutional repository where most documents lack one, this strategy cannot be applied.
-%DEL:%To fix this issue, we are not interested in solutions that alleviate the problem, such as the ones based on Relational Database Management Systems (DBMS). We are rather interested in creating solution based on the emerging Artificial Intelligence (AI) techniques, in particular Retrieval-Augmented Generation (RAG) and  vector databases (VDB).
+%DEL:%To fix this issue, we are not interested in solutions that alleviate the problem, such as the ones based on Relational Database Management Systems (DBMS). We are rather interested in creating solution based on the emerging Artificial Intelligence (AI) techniques, in particular Retrieval-Augmented Generation (RAG) and  VDB.
 %DEL:%This paper simulates this scenario and proposes a RAG-based solution that addresses the different perspectives of this issue.
 %REU:%We split this further into two steps: abstract generation, and RAG-based KB system.
 
 Thus, one specific problem we address in this paper is the lack of concise document representations that can support semantic retrieval in large institutional repositories.
 %It is difficult to apply the abstract-first retrieval approach when documents lack summaries. Keyword-based retrieval, on the other hand, remains dependent on the availability of appropriate terms and metadata.
-RAG provides a mechanism for retrieving relevant documents through vector representations. However, the quality of the retrieval process depends on the quality of the representations stored in the vector database. Additionally, these representations must be created from confidential institutional documents, which cannot be sent to cloud-based LLM services.
+RAG provides a mechanism for retrieving relevant documents through vector representations. However, the quality of the retrieval process depends on the quality of the representations stored in the vector database (VDB). Additionally, these representations must be created from confidential institutional documents, which cannot be sent to cloud-based LLM services.
 This paper simulates this scenario and assumes the absence of these representative summaries. It proposes a RAG-based solution that considers the different perspectives of this issue: abstract generation, RAG system implementation, and RAG system evaluation.
 
 %Due to their importance in the abstract-first retrieval method.
-This paper begins by investigating the use of lightweight and locally deployed LLMs to automate the generation of abstracts from extensive institutional archives. This step plays a vital role in creating a vector database (VDB), \commentRed{and is considered a prerequisite for enabling similarity searches of institutional documentation without relying on external model services.}
+This paper begins by investigating the use of local LLMs to automate the generation of abstracts from extensive institutional archives. This step plays a vital role in creating a VDB, \commentRed{and is considered a prerequisite for enabling similarity searches of institutional documentation without relying on external model services.}
 %Our proposed solution is to build a knowledge base (KB) with a search criteria that enables text similarity, a feature of VDB.
 %We thus want to employ a VDB to store the embeddings of the abstracts or the summary of each paper, and to provide a RAG-based search function that filters the documents based on their similarity with the typed text.
 %In other words, as a first-stage, we want to enable finding the relevant document(s) using the high-level summary or the abstract.
 %After having a look at the project folders, it can be clearly seen that a huge portion of the documents lacks to a summary or abstract.
 We use LLMs for abstract generation because they have outperformed classical machine learning (ML) and deep learning (DL) methods on related text-processing tasks, such as physician notes phenotyping \citep{munzir2025large}. Additionally, 
-zero-shot LLM summaries have been judged comparable to summaries written by freelance writers \citep{zhang-etal-2024-benchmarking}. In particular, we use models that run on local hardware, known as on-device LLMs \citep{qu2025mobileedgeintelligencelarge}, so that documents do not have to be sent to an external model provider. 
+zero-shot LLM summaries have been judged comparable to summaries written by freelance writers \citep{zhang-etal-2024-benchmarking}. 
+In particular, we use local LLMs, i.e., open-weight models with 7--8B parameters that run on local hardware (also called local LLMs \citep{qu2025mobileedgeintelligencelarge}), so that documents do not have to be sent to an external model provider. 
 
 Prior work leaves three gaps that this study addresses (Section~\ref{sec:related_work}). First, generated text has been used to expand documents and queries or to summarize chunks, but, to our knowledge, not to replace a missing author abstract as the representation of a whole document. Second, studies of LLM-generated abstracts used cloud models or did not report how the models were deployed, so there is little evidence for quantized open-weight models of about 8B parameters run on a single workstation. Third, RAG systems are often evaluated with LLM-generated questions that are not validated before use.
 This work addresses four research questions (RQs):
@@ -358,11 +358,11 @@ This work addresses four research questions (RQs):
 (i) \commentRed{How do three quantized local LLMs with 7–8B parameters compare in the quality of the abstracts they generate?; (ii) How do prompt design and decoding parameters affect the quality and length of the abstracts generated by the best-performing model?; (iii) How accurately does an abstract-first RAG pipeline retrieve and answer\add{, and how does its retrieval compare with indexing the original abstracts or the full text}?; and (iv) How does the validity of LLM-generated evaluation questions affect the measured retrieval and RAGAS scores?}
 
 %D%We evaluate the retrieval and answer accuracy of a retrieval-augmented generation (RAG) pipeline built on abstract-first retrieval, and examine how the quality of LLM-generated evaluation questions shapes this assessment. 
-%D%This focus on LLM-based pipelines is motivated by prior work showing their advantage over classical methods; for instance, \citet{munzir2025large} reported that LLMs outperform classical machine learning (ML) and deep learning (DL) approaches. Inspired by this finding, our proposed solution for the abstract generation relies solely on LLMs, in particular on a subcategory of LLMs that runs on local hardware, known as on-device LLMs \citep{qu2025mobileedgeintelligencelarge}. Utilizing these LLMs has the advantage that no document leaves the local network.
+%D%This focus on LLM-based pipelines is motivated by prior work showing their advantage over classical methods; for instance, \citet{munzir2025large} reported that LLMs outperform classical machine learning (ML) and deep learning (DL) approaches. Inspired by this finding, our proposed solution for the abstract generation relies solely on LLMs, in particular on a subcategory of LLMs that runs on local hardware, known as local LLMs \citep{qu2025mobileedgeintelligencelarge}. Utilizing these LLMs has the advantage that no document leaves the local network.
 
 %DEL:%\commentRed{More precisely, we want to adopt a few LLMs that belong to local or small LLMs family and evaluate them using industry standards for abstracts generation. Having that done, we use LangChain \cite{chase2022langchain} to implement a RAG-based KB showcase that adopts abstract-first retrieval method.}
 
-To evaluate the LLMs used for abstract generation, we follow the principle stated by \citet{brousseau2025llms}, who said that ``when evaluating a model, you need two things: a dataset and a metric.'' Following this principle, we evaluated the local LLMs for this task using a carefully selected sub-dataset of the arXiv Dataset \citep{arxivdataset2024}. We apply standard evaluation metrics to assess the quality of the generated abstracts and identify the best performing local model. Completing this part allows us to continue with the RAG–based KB implementation, which stores the generated abstracts as embeddings in a vector database.
+To evaluate the LLMs used for abstract generation, we follow the principle stated by \citet{brousseau2025llms}, who said that ``when evaluating a model, you need two things: a dataset and a metric.'' Following this principle, we evaluated the local LLMs for this task using a carefully selected subset of the arXiv Dataset of the arXiv Dataset \citep{arxivdataset2024}. We apply standard evaluation metrics to assess the quality of the generated abstracts and identify the best performing local model. Completing this part allows us to continue with the RAG–based KB implementation, which stores the generated abstracts as embeddings in a VDB.
 %%we create a RAG–based KB that allows users to find relevant documents based on textual similarity.
 %This study thus demonstrates a practical application of the evaluation framework suggested by  \citet{brousseau2025llms}, linking model performance to measurable outcomes in a real-world institutional repository.
 
@@ -379,19 +379,19 @@ The contributions of this paper, one per RQ, are:
 
 \item 
 A comparison of three quantized local LLMs (Mixtral-Instruct-7B, Qwen3-VL-8B and Llama-3.1-8B) for abstract generation on 200 arXiv papers, using BLEU, ROUGE and BERTScore under the default LM Studio settings (Mixtral-Instruct-7B with the long prompt, Subsection~\ref{sub2:exp_pipe}). Llama-3.1-8B scored highest on all four metrics.
-%D%Develop an automated abstract generation pipeline that makes use of three locally deployed LLMs: Mixtral-Instruct-7B, Qwen3-VL-8B-Instruct (Qwen3-VL-8B), and Meta-Llama-3.1-8B-Instruct (Llama-3.1-8B), none of which requires buying API keys. \commentRed{We compared the three models under the default LM Studio settings. Mixtral-Instruct-7B used the long prompt because it did not respond to the short one (Subsection~\ref{sub:local_llms})}. We used three evaluation metrics: BLEU, ROUGE and BERTScore, and found that Llama-3.1-8B achieved the strongest performance among the tested models under the evaluated settings.
+%D%Develop an automated abstract generation pipeline that makes use of Three local LLMs: Mixtral-Instruct-7B, Qwen3-VL-8B-Instruct (Qwen3-VL-8B), and Meta-Llama-3.1-8B-Instruct (Llama-3.1-8B), none of which requires buying API keys. \commentRed{We compared the three models under the default LM Studio settings. Mixtral-Instruct-7B used the long prompt because it did not respond to the short one (Subsection~\ref{sub:local_llms})}. We used three evaluation metrics: BLEU, ROUGE and BERTScore, and found that Llama-3.1-8B achieved the strongest performance among the tested models under the evaluated settings.
 
 \item An ablation of prompt design (five prompts) and decoding parameters (five configurations) for Llama-3.1-8B. Only the step from a plain to a paragraph-formatted prompt changed the scores significantly. However, stricter prompts mainly shortened the abstracts. No decoding configuration differed significantly from the reference.
-%D%Conduct an ablation study to examine the effect of prompt design on Meta's Llama-3.1 model. We tested the model using 50 and 100 articles and report our results using the same evaluation metrics provided in the comparative study. Our results showed that the fully structured, instruction-based (zero-shot) prompt generates abstracts comparable to the gold standard in terms of both lexical coverage and semantic similarity.
+%D%Conduct an ablation study to examine the effect of prompt design on Meta's Llama-3.1 model. We tested the model using 50 and 100 articles and report our results using the same evaluation metrics provided in the comparative study. Our results showed that the fully structured, instruction-based (zero-shot) prompt generates abstracts comparable to the original abstracts in terms of both lexical coverage and semantic similarity.
 
-\item A local RAG-based KB that indexes one generated abstract per document, evaluated with four RAGAS metrics and with Hit@$k$ and MRR computed from the known source identifiers, because context recall proved unreliable with the judge model used (Subsection~\ref{sec:rag_results}). On the validated questions, the KB ranked the source abstract first for 94.2\% of them. \add{With the same questions and embedding model, the generated-abstract index retrieved the source paper within the top 20 as often as an index of the original abstracts and slightly more often than an index of full-text chunks, with one vector per paper instead of about 20.}
+\item A local RAG-based KB that indexes one generated abstract per document, evaluated with four RAGAS metrics and with Hit@$k$ and Mean Reciprocal Rank (MRR) computed from the known source identifiers, because context recall proved unreliable with the judge model used (Subsection~\ref{sec:rag_results}). On the validated questions, the KB ranked the source abstract first for 94.2\% of them. \add{With the same questions and embedding model, the generated-abstract index retrieved the source paper within the top 20 as often as an index of the original abstracts and slightly more often than an index of full-text chunks, with one vector per paper instead of about 20.}
 %D%Build a local RAG-based KB that indexes one abstract per document in a VDB, and evaluate it with the RAGAS framework using a local judge model (Qwen2.5-14B, with nomic-embed-text embeddings and top-20 retrieval). On 52 validated questions, the system ranked the correct abstract first for 94.2\% of questions, retrieved it in the top 20 for 98.1\%, and reached a faithfulness of 0.892, an answer correctness of 0.689, a context precision of 0.935 and a context recall of 0.753. Context recall proved unreliable with the Qwen2.5-14B as judge model. Thus, retrieval was also measured directly from document identifiers (i.e., Hit@1 and Hit@20).
 
 \item Evidence that LLM-generated evaluation questions must be validated before use: 35\% were invalid, primarily because they were too general to identify their source document, and they lowered both retrieval of the source document (H1) and the RAGAS scores (H2).
 %D%Show that LLM-generated evaluation questions must be validated before use: 28 of 80 generated questions (35.0\%) were invalid, mostly because they were too general to identify their source document (25 of 28). The deleted questions scored significantly lower than the kept ones on three of the four RAGAS metrics (two-sided Mann--Whitney U test, $p \le 0.001$); removing them raised answer correctness from 0.569 to 0.689, which supports H2. General questions retrieved their source document in only 40.0\% of cases, against 98.1\% for valid questions, which supports H1.
 
 \item A released dataset of 200 arXiv papers from April 2007 with their reference and generated abstracts, together with the code (see the Data Availability Statement).
-%D%Furthermore, create a labeled dataset for abstract generation consisting of 200 papers from the papers submitted to arXiv in April 2007 (identifiers 0704.0002 to 0704.1627) and covering topics from  physics, mathematics, biology and computer science. This sub-dataset was extracted from the arXiv Dataset and was used as the ground truth to evaluate the three local LLMs in this study. 
+%D%Furthermore, create a labeled dataset for abstract generation consisting of 200 papers from the papers submitted to arXiv in April 2007 (identifiers 0704.0002 to 0704.1627) and covering topics from  physics, mathematics, biology and computer science. This subset of the arXiv Dataset was extracted from the arXiv Dataset and was used as the original abstracts to evaluate the three local LLMs in this study. 
 The abstracts generated for these 200 papers form the corpus of the RAG-based KB.
 
 \end{itemize}\vspace{3pt}
@@ -408,9 +408,9 @@ The abstracts generated for these 200 papers form the corpus of the RAG-based KB
 
 Automatic text summarization has a long history, with early work dating to \citep{luhn1958automatic} that introduced term frequency-based statistical methods for sentence selection. Today's text summarization has fully adopted neural and transformer-based methods for generation. The introduction of large language models (LLMs) like GPT-3 and LLaMA have greatly improved summarization. Unlike previous models that generated either extractive or abstractive summaries, LLMs can do both and produce accurate, integrated summaries from little input. BART and T5 are examples of encoder-decoder models which work well for summarization because their architecture allows for effective use of structured external knowledge sources \citep{daraghmi2025comparative}.
 
-The connection between the quality of the summarization and the performance of the retrieval system is already established. \citep{bramer2018searching} showed the impact of keyword coverage in the document abstracts and its effect on search recall in MEDLINE, stating that the quality of the summary is not the most important aspect of its summary, because it has an effect on the retrieval of the documents. \citep{ketcham2010editors} pointed out that good abstracts are the best entry points for indexing and retrieval.These findings are directly relevant to our work, where generated abstracts serve not only as summaries but as the semantic representations that drive retrieval within a vector database.
+The connection between the quality of the summarization and the performance of the retrieval system is already established. \citep{bramer2018searching} showed the impact of keyword coverage in the document abstracts and its effect on search recall in MEDLINE, stating that the quality of the summary is not the most important aspect of its summary, because it has an effect on the retrieval of the documents. \citep{ketcham2010editors} pointed out that good abstracts are the best entry points for indexing and retrieval.These findings are directly relevant to our work, where generated abstracts serve not only as summaries but as the semantic representations that drive retrieval within a VDB.
 
-The use of vector databases (VDBs) for semantic document retrieval has gained significant traction in recent years. Retrieval-Augmented Generation (RAG), introduced by Lewis et al.~\cite{lewis2020retrieval}, combines pre-trained parametric memory (i.e., large language models) with non-parametric external knowledge stored in a dense vector index, enabling dynamic access to domain-specific information at query time. As a result, RAG has emerged as a predominant architecture for grounding language model outputs in organizational and domain-specific document collections~\cite{lewis2020retrieval}. Within this framework, documents, or their corresponding summaries, are encoded as dense vector embeddings and stored in a VDB, which is queried using similarity measures such as cosine similarity or dot-product similarity to retrieve the most relevant contextual information for a given input. Consequently, the quality of generated abstracts becomes a critical factor, as semantically weak or imprecise summaries yield poor embeddings, thereby degrading downstream retrieval performance across the entire knowledge base. Motivated by this dependency, this work approaches abstract generation not merely as a standalone text generation task, but as a foundational component that directly influences the effectiveness of document retrieval in RAG-enabled institutional knowledge systems.
+The use of VDBs for semantic document retrieval has gained significant traction in recent years. Retrieval-Augmented Generation (RAG), introduced by Lewis et al.~\cite{lewis2020retrieval}, combines pre-trained parametric memory (i.e., large language models) with non-parametric external knowledge stored in a dense vector index, enabling dynamic access to domain-specific information at query time. As a result, RAG has emerged as a predominant architecture for grounding language model outputs in organizational and domain-specific document collections~\cite{lewis2020retrieval}. Within this framework, documents, or their corresponding summaries, are encoded as dense vector embeddings and stored in a VDB, which is queried using similarity measures such as cosine similarity or dot-product similarity to retrieve the most relevant contextual information for a given input. Consequently, the quality of generated abstracts becomes a critical factor, as semantically weak or imprecise summaries yield poor embeddings, thereby degrading downstream retrieval performance across the entire knowledge base. Motivated by this dependency, this work approaches abstract generation not merely as a standalone text generation task, but as a foundational component that directly influences the effectiveness of document retrieval in RAG-enabled institutional knowledge systems.
 
 An early and influential study on LLM-based abstract generation is \citep{gao2023comparing}, who evaluated ChatGPT’s ability to produce scientific abstracts for medical journal papers, comparing them against human-written originals using AI detectors and blinded expert reviewers. Their finding that generated abstracts were largely indistinguishable from real ones — with human reviewers correctly identifying only 68\% of generated abstracts — established the viability of LLM-based abstract generation as a serious research direction. However, their study used a cloud-based LLM (GPT-3), generated abstracts for existing papers that already had reference summaries, and was not concerned with downstream retrieval.  
 
@@ -492,7 +492,7 @@ Prompt design is a further open point. \citet{kim2025exploring} generated abstra
 
 Many organizations cannot send internal documents to an external API. For them, the realistic option is an open-weight model running on their own hardware, usually quantized to fit in limited memory. Post-training quantization methods such as GPTQ reduce memory and inference cost while preserving much of a model's accuracy~\citep{frantar2022gptq}, but the loss is not uniform: it grows at lower bit widths and varies across tasks and model families~\citep{jin2024comprehensive}. Combined with the gap between large and small models reported by~\citet{bektacs2025academic}, this leaves a practical question unanswered: can quantized open-weight models, as typically deployed on a single workstation, produce abstracts good enough to represent a document?
 
-Local RAG systems have been built before. \citet{krutli2025augmenting} combined Mixtral-8$\times$7B (a larger mixture-of-experts model, distinct from the Mixtral-Instruct-7B used in this study) with a Milvus vector database to answer questions from corporate real-estate and facility-management documents, and evaluated the system on 30 question--answer pairs using ROUGE, BLEU and semantic similarity. That evaluation targeted the generated answers; the quality of the document representations behind them was not examined separately.
+Local RAG systems have been built before. \citet{krutli2025augmenting} combined Mixtral-8$\times$7B (a larger mixture-of-experts model, distinct from the Mixtral-Instruct-7B used in this study) with a Milvus VDB to answer questions from corporate real-estate and facility-management documents, and evaluated the system on 30 question--answer pairs using ROUGE, BLEU and semantic similarity. That evaluation targeted the generated answers; the quality of the document representations behind them was not examined separately.
 
 \subsection{Evaluating Generated Abstracts}
 
@@ -525,7 +525,7 @@ Table~\ref{tab:comparison_recent} positions this study against the closest prior
 \midrule
 \citet{krutli2025augmenting} & Corporate real-estate and facility-management documents & Mixtral-8$\times$7B & ROUGE, BLEU, semantic similarity on 30 Q\&A pairs & No & Yes \\[3pt]
 \midrule
-\textbf{This study} & \textbf{200 arXiv multi-field papers; full text, author abstract removed} & \textbf{Llama-3.1-8B (Q4\_K\_S), Qwen3-VL-8B (Q4\_K\_M), Mixtral-Instruct-7B (Q8); GGUF in LM Studio} & \textbf{BLEU, ROUGE-1/L, BERTScore; prompt and decoding ablations; RAGAS (4 metrics), Hit@1--20 and MRR@20 on validated synthetic questions; retrieval baselines (original abstracts, full text, BM25)}  & \textbf{Yes; ChromaDB} & \textbf{Yes} \\
+\textbf{This study} & \textbf{200 arXiv multi-field papers; full text, author abstract removed} & \textbf{Llama-3.1-8B (Q4\_K\_S), Qwen3-VL-8B (Q4\_K\_M), Mixtral-Instruct-7B (Q8); GGUF (GGML Unified Format) in LM Studio} & \textbf{BLEU, ROUGE-1/L, BERTScore; prompt and decoding ablations; RAGAS (4 metrics), Hit@1--20 and MRR@20 on validated synthetic questions; retrieval baselines (original abstracts, full text, BM25)}  & \textbf{Yes; ChromaDB} & \textbf{Yes} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -557,7 +557,7 @@ and were submitted to arXiv in April 2007 (identifiers 0704.0002 to 0704.1627). 
 
 \begin{figure*}[ht]
 \centering
-\includegraphics[width=0.9\textwidth, height=0.60\textheight]{pdf/Filter.pdf}
+\includegraphics[width=0.9\textwidth, height=0.60\textheight]{img/Filter.pdf}
 % NK change 2: caption grammar; reviewer comment 16
 \caption{Selection of the 200 articles.}
 \label{fig:articles}
@@ -566,22 +566,22 @@ and were submitted to arXiv in April 2007 (identifiers 0704.0002 to 0704.1627). 
 %TODO: OH, switch figures.
 \begin{figure*}[ht]
 \centering
-\includegraphics[width=0.95\textwidth, height=0.32\textheight]{pdf/napkin.pdf}
+\includegraphics[width=0.95\textwidth, height=0.32\textheight]{img/napkin.pdf}
 \caption{Data preprocessing workflow (from JSON to CSV).}
 \label{fig:Prep-prep}
 \end{figure*}
 
 \subsection{Methodology}
 % NK change 3: third stage added for the evaluation (reviewer comments 3, 5)
-In order to develop the RAG-based KB system, we divided our work into three main stages: (i) abstract generation, carried out in LM Studio; (ii) a RAG-based KB system; and (iii) the evaluation of the KB system with validated synthetic questions (Subsection~\ref{sec:rag_eval}).  
-First, we generated the abstracts using small, locally deployed, and pretrained LLMs. The LLMs are utilized as embedded models within the LM Studio~\footnote{The LM Studio command is typically used to start a local inference server for loaded models, e.g., \textbf{lmstudio serve --port 1234}}, an open-source platform for running LLMs locally. Then, as part of the RAG pipeline, % NK change 4: grammar ("stored to"); reviewer comment 16
-we stored the generated abstracts in the VDB. Finally, end users are capable of retrieving the matching documents from the KB system based on a similarity search. Figure~\ref{fig:system_architecture} depicts the KB system architecture. 
+In order to develop the RAG-based KB, we divided our work into three main stages: (i) abstract generation, carried out in LM Studio; (ii) a RAG-based KB; and (iii) the evaluation of the KB with validated synthetic questions (Subsection~\ref{sec:rag_eval}).  
+First, we generated the abstracts using three local LLMs. The LLMs are utilized as embedded models within the LM Studio~\footnote{The LM Studio command is typically used to start a local inference server for loaded models, e.g., \textbf{lmstudio serve --port 1234}}, an open-source platform for running LLMs locally. Then, as part of the RAG pipeline, % NK change 4: grammar ("stored to"); reviewer comment 16
+we stored the generated abstracts in the VDB. Finally, end users are capable of retrieving the matching documents from the KB based on a similarity search. Figure~\ref{fig:system_architecture} depicts the KB architecture. 
 %%Next, we present the LM Studio and the used local LLMs.
 
 \begin{figure*}[ht]
 \centering
-\includegraphics[width=0.95\textwidth]{img/system_architecture.png}
-\caption{Proposed KB system architecture divided into three main stages: processing, generation, and retrieval.}
+\includegraphics[width=0.95\textwidth]{img/KB_architecture.png}
+\caption{Architecture of the proposed RAG-based KB, divided into three main stages: processing, generation, and retrieval.}
 \label{fig:system_architecture}
 \end{figure*}
 
@@ -619,9 +619,8 @@ Although Qwen3-VL-8B is a vision-language model, it received text input only in 
 % NK change 1: name the model used in the RAG evaluation; reviewer comments 3, 6
 In the RAG evaluation stage, Qwen2.5-14B (qwen2.5:14b), run through Ollama, serves as the judge model of the RAGAS framework (Subsection~\ref{sec:rag_eval}).
 
-\item	Meta-Llama-3.1-8B-Instruct (Llama-3.1-8B): This is an 8B parameters model that belongs to LLaMA-3.1 family. Llama-3.1-8B is the official technical name, whereas Llama3.1:8B  format is typically used by LM Studio and Ollama. % NK fixes (grammar): "This An" -> "This is an"; "where as" -> "whereas"
-% NK change 2: name the model used in the RAG evaluation; reviewer comments 3, 6, 11
-In the RAG evaluation stage, Llama 3.1 (llama3.1), run through Ollama, generates the evaluation questions and their reference answers (Subsection~\ref{sec:rag_eval}).
+\item	Meta-Llama-3.1-8B-Instruct (Llama-3.1-8B): This is an 8B parameters model that belongs to the Llama~3.1 family. Llama-3.1-8B is the official technical name, whereas Ollama refers to it by the tag \texttt{llama3.1:8b}.
+In the RAG evaluation stage, Llama-3.1-8B (\texttt{llama3.1}), run through Ollama, generates the evaluation questions and their reference answers (Subsection~\ref{sec:rag_eval}).
 \end{itemize}
 
 \begin{table}[H]
@@ -672,14 +671,14 @@ Meta-Llama-3.1-8B-Instruct & Q4\_K\_S & 4 & 8B & About 15 trillion tokens from p
 Our pipelines (abstracts generation and RAG evaluation) are written in Python and are intended to run in a Python development environment with Python \textit{version 3.11.9}, or higher. % NK change 3: execution environment of the RAG evaluation; reviewer comments 3, 12
 
 %\paragraph{Abstracts Generation}
-On the one hand, all of the abstract generation pipelines use zero-shot prompting, which proves that text summarization can be effectively handled via simple prompts and no training examples \cite{zhang-etal-2024-benchmarking}.  
+On the one hand, all of the abstract generation pipelines use zero-shot prompting, as prior work has shown that summarization can be handled with simple prompts and no training examples~\citep{zhang-etal-2024-benchmarking}.  
 \commentGN{However, the Mixtral-Instruct-7B pipeline uses the long prompt, because this model was unresponsive to the short prompt. The other two pipelines use the same short prompt (Table~\ref{tab:prompt}), which instructs} the local LLMs to generate an abstract of a specific word length. In our case, we opted for an abstract of 120--130 words, as inspired by the calculated average word length of 125 words. 
 % NK fixes (grammar): "instruct" -> "instructs"; missing articles; "word" -> "words"; "Here in and after" -> "Hereafter"; "include" -> "includes"
 Hereafter, the \textit{average word length} is denoted as (\textbf{Avg. W. Len}). All the generated abstracts are persisted to CSV files (having the header: \textbf{ [\text{paper\_id},  \text{gen\_abstract}]}) for later reference. This includes, among others, evaluating the LLMs using the adopted evaluation metrics (see Subsection~\ref{subsec:eval}).
 %\paragraph{RAG Evaluation}
 
-On the other hand, the abstract generation experiments use locally served language models rather than API keys for external model. However, the RAG evaluation pipeline, runs in Google Colab on an NVIDIA Tesla T4 GPU (Table~\ref{tab:rag_eval_setup}). Therefore, this evaluation environment is not a fully institution-hosted deployment. While the evaluation models were served locally through Ollama within the execution environment, this setup alone does not ensure zero data egress~\cite{atkinson2026deterministic} from the institution.
-Hence, this configuration demonstrates the feasibility of using locally deployed models for RAG evaluation. Whereas, the deployment under strict institutional data-governance requirements still requires further verification.
+On the other hand, the abstract generation experiments use local LLMs rather than API keys for external model. However, the RAG evaluation pipeline, runs in Google Colab on an NVIDIA Tesla T4 GPU (Table~\ref{tab:rag_eval_setup}). Therefore, this evaluation environment is not a fully institution-hosted deployment. While the evaluation models were served locally through Ollama within the execution environment, this setup alone does not ensure zero data egress~\cite{atkinson2026deterministic} from the institution.
+Hence, this configuration demonstrates the feasibility of using local LLMs for RAG evaluation. Whereas, the deployment under strict institutional data-governance requirements still requires further verification.
 
 % NK note (no change made, style only): "which proves that" may overstate what one citation shows (e.g., "since prior work shows that"); "irresponsive" is rare, "unresponsive" is more usual.
 
@@ -709,7 +708,7 @@ Cover background, methods, main results, and conclusions clearly. \\%% Like P4
 %% ------ ------ Begin of § , was 3.3 ------ ------
 \subsection{Evaluation of the RAG-based KB}
 \label{sec:rag_eval}
-Figure~\ref{fig:rag_eval} summarizes how the KB system was evaluated, and Table~\ref{tab:rag_eval_setup} lists the settings.
+Figure~\ref{fig:rag_eval} summarizes how the KB was evaluated, and Table~\ref{tab:rag_eval_setup} lists the settings.
 
 
 \begin{figure*}[ht]
@@ -776,17 +775,17 @@ To assess the quality of the generated outputs, we must select the appropriate e
  In NLP, automatic abstract generation is typically modeled as a specialized text summarization task, and text summarization itself is widely categorized under natural language generation (text generation) within NLG/NLG-style sequence‑to‑sequence models \citep{becker2024textgenerationsystematicliterature}. Thus, we employ several widely used automatic evaluation metrics in NLG, including BLEU, ROUGE, and BERTScore. These metrics provide complementary perspectives by evaluating both lexical overlap and semantic similarity between the generated text and the reference texts.
 
 \textbf{BLEU (Bilingual Evaluation Understudy)}.
-BLEU measures the n-gram overlap between the generated text and the reference text, providing an estimate of lexical similarity and generation fluency. It is widely used for evaluating machine translation and other text generation tasks ~\cite{papineni2002bleu}.
+BLEU measures the n-gram overlap between the generated text and the reference text, providing an estimate of lexical similarity and generation fluency. It is widely used for evaluating machine translation and other text generation tasks~\cite{papineni2002bleu}.
 % NK fix: missing full stop
 
 \textbf{ROUGE.}
-We report ROUGE-1 (also known as ROUGE-1-F1) and ROUGE-L (aka ROUGE-L-F1), which are commonly used for evaluating summarization and text generation systems. ROUGE-1 measures unigram overlap between the generated and reference texts, while ROUGE-L captures sequence similarity based on the longest common subsequence, reflecting structural alignment between sentences ~\cite{lin2004rouge}. For ROUGE, we report the F1 score, which balances precision and recall.
+We report ROUGE-1 (also known as ROUGE-1-F1) and ROUGE-L (aka ROUGE-L-F1), which are commonly used for evaluating summarization and text generation systems. ROUGE-1 measures unigram overlap between the generated and reference texts, while ROUGE-L captures sequence similarity based on the longest common subsequence, reflecting structural alignment between sentences~\cite{lin2004rouge}. For ROUGE, we report the F1 score, which balances precision and recall.
 
 \textbf{BERTScore.}
 To complement lexical overlap metrics, we also employ BERTScore, which evaluates semantic similarity using contextual embeddings derived from pretrained transformer models. This metric compares token embeddings between generated and reference texts to capture deeper semantic relationships. Following prior work, we report the F1 score as the main evaluation measure \cite{zhang2020bertscore}.
 
 % NK change 1: pointer to the metrics of the RAG evaluation (reviewer comments 3, 6)
-\textbf{RAG evaluation metrics.} The RAG-based KB is evaluated with a separate set of metrics: four metrics of the RAGAS framework~\cite{es2024ragas} (faithfulness, answer correctness, context precision and context recall),as well as the retrieval measures \add{Hit@$k$ ($k = 1, 3, 5, 10, 20$) and the mean reciprocal rank (MRR)}. Since these metrics assess answers to questions rather than generated abstracts, they are described together with the RAG evaluation in Subsection~\ref{sec:rag_eval}.
+\textbf{RAG evaluation metrics.} The RAG-based KB is evaluated with a separate set of metrics: four metrics of the RAGAS framework~\cite{es2024ragas} (faithfulness, answer correctness, context precision and context recall),as well as the retrieval measures \add{Hit@$k$ ($k = 1, 3, 5, 10, 20$) and MRR}. Since these metrics assess answers to questions rather than generated abstracts, they are described together with the RAG evaluation in Subsection~\ref{sec:rag_eval}.
 
 %\subsection{Experimental Setup}
 \subsection{LM Studio Configurations}
@@ -816,7 +815,7 @@ The RAG evaluation does not use LM Studio. Rather, its models were run locally t
 %%To choose the right evaluation metrics, we need to determine the brand category of abstracts generation in the filed of NLP. In NLP, automatic abstract generation is typically modeled as a specialized text summarization task, and text summarization itself is widely categorized under natural language generation (text generation) within NLG/NLG-style sequence‑to‑sequence models \citep{becker2024textgenerationsystematicliterature}. 
 
 The different LLMs are evaluated using the aforementioned evaluation metrics. For each paper, the generated abstract was compared with its corresponding reference abstract.
-Specifically, we iterate over the rows in the generated abstract based on \textbf{[\text{paper\_id}]}. The \textbf{[\text{gen\_abstract}]} column will be evaluated in comparison to their corresponding ground truth abstracts, i.e. the \textbf{[abstract]} column. Before stepping into the evaluation of the local LLMs using the aforementioned metrics, we noticed that a high-level preprocessing is necessary for the abstracts generated by the Llama-3.1-8B model.
+Specifically, we iterate over the rows in the generated abstract based on \textbf{[\text{paper\_id}]}. The \textbf{[\text{gen\_abstract}]} column will be evaluated in comparison to their corresponding original abstracts abstracts, i.e. the \textbf{[abstract]} column. Before stepping into the evaluation of the local LLMs using the aforementioned metrics, we noticed that a high-level preprocessing is necessary for the abstracts generated by the Llama-3.1-8B model.
 \commentGN{Most of its outputs began with an introductory sentence before the abstract itself, for example ``Here is a combined abstract that focuses on motivation, methods, and main results:''. Because the wording of this sentence varied between outputs, it was removed from each output before evaluation.}
 
 The same cleaned abstracts are indexed in the KB for the RAG evaluation (Subsection~\ref{sec:rag_eval}). Out of these 200 outputs, such an introductory sentence appeared 199 times; one output contained a refusal message instead of an abstract and was left unchanged.
@@ -835,7 +834,7 @@ The same cleaned abstracts are indexed in the KB for the RAG evaluation (Subsect
 
 In this section, we present a quantitative evaluation of the local 
 LLMs on the 200-article arXiv dataset and using the BLEU, ROUGE, and BERTScore metrics. % NK fixes: "evaluations" -> "evaluation" (grammar); dataset is not CS/ML only (reviewer comment 4)
- Our evaluation considers both long and short prompting strategies. It additionally shows the average raw and cleaned length for the ground truth and generated abstracts. % NK change 1: third part for the RAG evaluation results (reviewer comments 8, 14, 15)
+ Our evaluation considers both long and short prompting strategies. It additionally shows the average length of the generated abstracts after cleaning. % NK change 1: third part for the RAG evaluation results (reviewer comments 8, 14, 15)
 We divided this into two dimensions: (i) a comparative study; and (ii) an ablation study. The results of the RAG-based KB evaluation are reported in Subsection~\ref{sec:rag_results}.
 
 \subsection{Comparative Study}
@@ -891,7 +890,7 @@ Hereafter, we report the performance of the three local LLMs as calculated using
 \begin{table}[H]
 %\small
 \footnotesize
-\caption{Performance comparison of article summarization using small LLMs across prompts and iterations,  reported in Mean ± SD format. Each model was evaluated in three iterations using the same subset of 50 articles.\label{tab:Iter-Results}}
+\caption{Performance comparison of article summarization using local LLMs across prompts and iterations,  reported in Mean ± SD format. Each model was evaluated in three iterations using the same subset of 50 articles.\label{tab:Iter-Results}}
 %\isPreprints{\centering}{% This command is only used for ``preprints''.
 	\begin{adjustwidth}{-\extralength}{0cm}
 %} % If the paper is ``preprints'', please uncomment this parenthesis.
@@ -906,7 +905,7 @@ Hereafter, we report the performance of the three local LLMs as calculated using
 \multirow{3}{*}{Long} &
     1 & 233 & 4.96 ± 7.68   & 32.00 ± 13.03   & 18.94 ± 10.69   & 83.26 ± 3.08   \\
 %D%& & 2 & 226  & 3.81 ± 4.77   & 30.31 ± 10.22   & 17.89 ± 6.97   & 82.95 ± 2.79   \\
-& & 2 & 226  & 3.81 ± 4.77   & 30.31 ± 10.22   & 17.79 ± 6.97   & 82.95 ± 2.79   \\
+& & 2 & 226  & 3.81 ± 4.77   & 30.31 ± 10.22   & 17.78 ± 6.97   & 82.95 ± 2.77   \\
 & & 3 & 228  & 6.87 ± 10.01   & 35.76 ± 12.89   & 21.28 ± 11.11   & 84.51 ± 2.82   \\
 
 \midrule
@@ -942,12 +941,12 @@ The reported results show clear differences in summarization quality across the 
 Among the three models, Llama-3.1-8B achieves the best summarization performance, with consistent improvements in BLEU, ROUGE-1, ROUGE-L, and BERTScore across all iterations.
 Although Qwen3-VL-8B scores decrease slightly (except BLEU score) in the third iteration, it shows limited variation across iterations.
 Mixtral-Instruct-7B had modest improvement overall; it mainly improves slightly from iteration 2 to iteration 3.
-\commentTD{To compare the models, we applied the paired $t$-test to the per-article scores, with the Wilcoxon signed-rank test as a check that does not assume normally distributed differences. For each comparison, we report the mean paired difference with a 95\% paired bootstrap confidence interval (10{,}000 resamples of articles) and the effect size $d_z$ (mean difference divided by the standard deviation of the differences). $P$-values were adjusted with the Holm method within each block of Table~\ref{tab:p_value_comparisons}. In all three iterations, Llama-3.1-8B scored significantly higher than both Qwen3-VL-8B and Mixtral-Instruct-7B on all four metrics (Holm-adjusted $p < 0.05$; $d_z$ from 0.42 to 1.45). The Wilcoxon test led to the same conclusions, except for BLEU between Qwen3-VL-8B and Mixtral-Instruct-7B in iteration 3.} %%Within the model itself, 
+\commentTD{To compare the models, we applied the paired $t$-test to the per-article scores, with the Wilcoxon signed-rank test as a check that does not assume normally distributed differences. For each comparison, we report the mean paired difference with a 95\% paired bootstrap confidence interval (10{,}000 resamples of articles) and the effect size $d_z$ (mean difference divided by the standard deviation of the differences). $P$-values were adjusted with the Holm method within each block of Table~\ref{tab:p_value_comparisons}. In all three iterations, Llama-3.1-8B scored significantly higher than both Qwen3-VL-8B and Mixtral-Instruct-7B on all four metrics (Holm-adjusted $p < 0.05$; $d_z$ from 0.42 to 1.45). The Wilcoxon test led to the same conclusions, except for BLEU between Qwen3-VL-8B and Mixtral-Instruct-7B in iteration 3 (paired $t$-test, Holm-adjusted $p = 0.044$; Wilcoxon, Holm-adjusted $p = 0.208$).} %%Within the model itself, 
 
-Furthermore, the average length of generated abstracts also varied noticeably between the three models, with Mixtral-Instruct-7B generating substantially longer abstracts (approximately 230 words) than the other two models (approximately 145 - 165 words). Overall, the shorter abstracts \textbf{(137 words)} generated by Llama-3.1-8B were associated with higher automatic evaluation scores, closer to the  average length of gold-standard abstracts (125 words). However, the longer outputs (230 words) from Mixtral-Instruct-7B did not consistently lead to better performance.
+Furthermore, the average length of generated abstracts also varied noticeably between the three models, with Mixtral-Instruct-7B generating substantially longer abstracts (approximately 230 words) than the other two models (approximately 137--171 words). Overall, the shorter abstracts \textbf{(137 words)} generated by Llama-3.1-8B were associated with higher automatic evaluation scores, closer to the  average length of original abstracts abstracts (125 words). However, the longer outputs (230 words) from Mixtral-Instruct-7B did not consistently lead to better performance.
 
 %DEL:% The Mixtral-Instruct-7B model shows a notable increase in BLEU score from 6.74 to 9.21 over three iterations. 
-%DEL:% Initially after the first iteration, the Bleu score drops from 6.74 to 4.94 and then again after the third iteration it goes up to 9.21. Llama-3.1-8B achieves the highest ROUGE-L scores of 45.07 and BERTScore of 86.70 across all prompts and iterations. These results suggest its superior summarization capabilities compared to Qwen3-VL-8B. """Furthermore, the average length of generated abstracts also varied noticeably between the three models, with Mixtral-Instruct-7B generating substantially longer abstracts (approximately 230 words) than the other two models (approximately 150 - 160 words). Overall, the shorter abstracts \textbf{(150 words)} generated by Llama-3.1-8B were associated with higher automatic evaluation scores, closer to the  average length of gold-standard abstracts (125 words), while longer outputs (230 words) from Mixtral-Instruct-7B did not consistently translate into better performance""". 
+%DEL:% Initially after the first iteration, the Bleu score drops from 6.74 to 4.94 and then again after the third iteration it goes up to 9.21. Llama-3.1-8B achieves the highest ROUGE-L scores of 45.07 and BERTScore of 86.70 across all prompts and iterations. These results suggest its superior summarization capabilities compared to Qwen3-VL-8B. """Furthermore, the average length of generated abstracts also varied noticeably between the three models, with Mixtral-Instruct-7B generating substantially longer abstracts (approximately 230 words) than the other two models (approximately 150 - 160 words). Overall, the shorter abstracts \textbf{(150 words)} generated by Llama-3.1-8B were associated with higher automatic evaluation scores, closer to the  average length of original abstracts abstracts (125 words), while longer outputs (230 words) from Mixtral-Instruct-7B did not consistently translate into better performance""". 
 
 
 %DEL:%\commentVP{We performed paired t-tests to check whether the results obtained were statistically significant or not. For comparison within the iterations, given that the Mixtral-Instruct-7B model cannot be instructed using a "Short" prompt, Mixtral-Instruct-7B had modest improvement overall; it mainly improves from iteration 2 to iteration 3 (BLEU p = 0.014). Qwen3-VL-8B had no meaningful improvement, whereas Llama-3.1-8B improves significantly from iteration 1 to iteration 3 (BLEU p = 0.0033, ROUGE-1 p = 0.0109). This improvement occurs while the average generated length decreases from 163 to 137 words. Iteration 2 showed no significant gain.}
@@ -955,7 +954,7 @@ Furthermore, the average length of generated abstracts also varied noticeably be
 %DEL:%\commentVP{When comparing across models for iteration 1, Llama-3.1-8B outperforms both Mixtral-Instruct-7B (all metrics p < 0.02) and Qwen3-VL-8B (all metrics p < 0.0001). Mixed results were observed when we compared Mixtral-Instruct-7B vs Qwen3-VL-8B. Qwen3-VL-8B was better on ROUGE-1(p=0.012) and BERTScore (p < 0.0001), but BLEU (p = 0.20) and ROUGE-L (p = 0.57) were not statistically significant. Finally, for iteration 3, Llama-3.1-8B still outperforms and is statistically significant as well, since Mixtral-Instruct-7B (all metrics p < 0.01) and Qwen3-VL-8B (all metrics p < 0.0001). Overall, Llama-3.1-8B with the Short prompt provides the strongest results among the evaluated configurations.}
 
 
-Similar to Table~\ref{tab:Iter-Results}, Table~\ref{tab:allresults} compares the performance of the three local LLMs but it uses the entire sub-dataset of 200 articles.
+Similar to Table~\ref{tab:Iter-Results}, Table~\ref{tab:allresults} compares the performance of the three local LLMs but it uses the entire subset of the arXiv Dataset of 200 articles.
 Table~\ref{tab:allresults} demonstrates clear performance differences among the three evaluated LLMs for abstract generation. 
 Llama-3.1-8B achieves the best summarization performance among the three models under the tested configurations.
 It also produces the shortest generated abstracts on average, with an average length of 138 words.
@@ -980,7 +979,7 @@ Overall, the results suggest that higher abstract length alone does not necessar
 %\end{listing}
 
 % \begin{table}[H] 
-% \caption{The overall performance of article summarization using small LLMs, evaluated on the full dataset of 200 articles and reported in Mean ± SD format.\label{tab:allresults}}
+% \caption{The overall performance of article summarization using local LLMs, evaluated on the full dataset of 200 articles and reported in Mean ± SD format.\label{tab:allresults}}
 % \begin{tabularx}{\textwidth}{lrrrrr}
 % \toprule
 % \textbf{Model}	& \textbf{Avg. W. Len}     & \textbf{BLEU} & \textbf{ROUGE-1} & \textbf{ROUGE-L} & \textbf{BERTScore}\\
@@ -995,7 +994,7 @@ Overall, the results suggest that higher abstract length alone does not necessar
 %%A small change in the reported BLEU was noticed.
 \begin{table}[H] 
 \small
-\caption{The overall performance of article summarization using small LLMs, evaluated on the full dataset of 200 articles and reported in Mean ± SD format. Mixtral-Instruct-7B used the long prompt; Qwen3-VL-8B and Llama-3.1-8B used the short prompt (Table~\ref{tab:prompt}).
+\caption{The overall performance of article summarization using local LLMs, evaluated on the full dataset of 200 articles and reported in Mean ± SD format. Mixtral-Instruct-7B used the long prompt; Qwen3-VL-8B and Llama-3.1-8B used the short prompt (Table~\ref{tab:prompt}).
 \label{tab:allresults}
 }
 %\isPreprints{\centering}{} % Only used for preprints
@@ -1083,7 +1082,7 @@ Qwen vs Mixtral & -3.38 [-6.18, -0.99] & -2.72 [-5.76, 0.15] & -4.89 [-7.58, -2.
 \end{table}
 
 Furthermore, our comparison went beyond comparing the reported metrics to include: (i) word-cloud visualization; and (ii) word frequency analysis. % NK fix (typo): "world-cloud" -> "word-cloud" (here and in the caption below)
-Figure~\ref{fig:WordCloud} shows the word-cloud representation of the ground truth (gold standard) abstracts and the generated abstracts using Llama-3.1-8B model. Some domain-specific technical terms can be observed  in the ground truth, such as: "network”, "problem", "time", "field", "equation", "algorithm" ... etc. 
+Figure~\ref{fig:WordCloud} shows the word-cloud representation of the original abstracts abstracts and the generated abstracts using Llama-3.1-8B model. Some domain-specific technical terms can be observed  in the original abstracts, such as: "network”, "problem", "time", "field", "equation", "algorithm" ... etc. 
 In the AI-generated, some terms overlap such as "network", "time", "field", "system". 
 However, it shifts towards more generic usage of terms rather than technical ones, such as "implications", "understanding", "investigate" ... etc. 
 Overall, the AI-generated content is good for academic purposes, but lacks a bit of information density for that specific domain.
@@ -1106,18 +1105,18 @@ Overall, the AI-generated content is good for academic purposes, but lacks a bit
 %\isPreprints{}{% This command is only used for ``preprints''.
 \end{adjustwidth}
 %} % If the paper is ``preprints'', please uncomment this parenthesis.
-\caption{(\textbf{a}) The word-cloud of the 200 gold standard abstracts. (\textbf{b}) The word-cloud of the 200 generated abstracts using Llama-3.1-8B model. \label{fig:WordCloud}}
+\caption{(\textbf{a}) The word-cloud of the 200 original abstracts abstracts. (\textbf{b}) The word-cloud of the 200 generated abstracts using Llama-3.1-8B model. \label{fig:WordCloud}}
 \end{figure} 
 
 
 % NK note (no change made): this paragraph says the clusters were identified by the NLTK library (and the file is nltk_word_frequency_vertical.pdf), but the caption and the list above say BERTopic. Authors of this part: please make them consistent.
-Figure~\ref{fig:BERTopic} shows bar charts that compare the top 20 word clusters identified by the NLTK library in the gold standard dataset with the Llama-3.1-8b generated abstracts. 
+Figure~\ref{fig:BERTopic} shows bar charts that compare the top 20 word clusters identified by the NLTK library in the original abstracts dataset with the Llama-3.1-8B generated abstracts. 
 %The horizontal bar chart demonstrates the implementation of NLTK library for comparison of the two datasets. 
-The data has been lemmatized, and standard English stop-words have been removed. If observed, we see that gold standard dataset uses more of the nouns such as "network”, "model", "time", "algorithm" ... etc. On the other hand, in AI-generated abstracts, there are common words to the gold standard dataset, but the use of verbs is more dominant such as "approach", "using", "study", etc. Hence, the AI-generated words are more generic as compared to gold standard dataset.
+The data has been lemmatized, and standard English stop-words have been removed. If observed, we see that original abstracts dataset uses more of the nouns such as "network”, "model", "time", "algorithm" ... etc. On the other hand, in AI-generated abstracts, there are common words to the original abstracts dataset, but the use of verbs is more dominant such as "approach", "using", "study", etc. Hence, the AI-generated words are more generic as compared to original abstracts dataset.
 
 \begin{figure*}[ht]
 \centering
-\includegraphics[width=0.99\textwidth, height=0.52\textheight]{pdf/nltk_word_frequency_comparison_vertical.pdf}
+\includegraphics[width=0.99\textwidth, height=0.52\textheight]{img/nltk_word_frequency_comparison_vertical.pdf}
 \caption{The top word embedded clusters found by NLTK FreqDist.}
 \label{fig:BERTopic}
 \end{figure*}
@@ -1185,9 +1184,9 @@ As inspired by \citet{zhang-etal-2024-benchmarking}, our experimental settings a
 \commentTD{Table~\ref{tab:prompt_pvalues} compares each prompt with P1, using the same tests and Holm correction as in Subsection~\ref{sub:comparative}. 
 The semi-structured paragraph format (P2) gave the largest gains. After Holm correction, P2 scored significantly higher than P1 on ROUGE-1 for 50 articles, and on ROUGE-1, ROUGE-L and BERTScore for 100 articles; its gain in BLEU was not significant for either sample size. P3, P4 and P5 did not differ significantly from P1 on any metric.}
 
-\commentTD{The stricter prompts mainly changed the length of the abstracts: the plain prompt produced about 200 words, and the fully structured prompt (P5) about 150, while ROUGE and BERTScore remained comparable. Apart from the paragraph format of P2, we therefore detected no significant effect of prompt design on the summarization scores of Llama-3.1-8B. This does not show that the prompts are equivalent, since small differences may not be detectable with 50 or 100 articles.}
+\commentTD{The stricter prompts mainly changed the length of the abstracts: the plain prompt produced about 200 words, and the fully structured prompt (P5) about 145, while ROUGE and BERTScore remained comparable. Apart from the paragraph format of P2, we therefore detected no significant effect of prompt design on the summarization scores of Llama-3.1-8B. This does not show that the prompts are equivalent, since small differences may not be detectable with 50 or 100 articles.}
 
-P2 scored highest on all four metrics for both sample sizes. P5 scored slightly lower, for example BLEU 11.42 vs.\ 13.91 for 50 articles and 10.53 vs.\ 13.37 for 100, while BERTScore differed by less than 0.6 points. These differences are small compared with the standard deviations, which are large for every prompt. P5, however, produced the shortest abstracts (154 and 150 words), the closest to the 120--130-word target. 
+P2 scored highest on all four metrics for both sample sizes. P5 scored slightly lower, for example BLEU 11.42 vs.\ 13.91 for 50 articles and 10.53 vs.\ 13.37 for 100, while BERTScore differed by less than 0.6 points. These differences are small compared with the standard deviations, which are large for every prompt. P5, however, produced the shortest abstracts (144 and 141 words), the closest to the 120--130-word target. 
 \commentGN{Since P5 gave more control over length, style and content, and followed a strict set of rules, we used it for the decoding-parameter experiments (Subsection~\ref{subs:dec_para}), accepting a small loss in lexical overlap. 
 The indexed corpus of the KB was generated earlier, in the comparative study (Table~\ref{tab:allresults}).
 }
@@ -1206,11 +1205,11 @@ The indexed corpus of the KB was generated earlier, in the comparative study (Ta
 \toprule
 \textbf{ID} & \textbf{Structure} & \textbf{Constraints} & \textbf{Avg. W. Len} & \textbf{BLEU} & \textbf{ROUGE-1} & \textbf{ROUGE-L} & \textbf{BERTScore} \\
 \midrule
-P1 & Plain         & None                  & 204 & 11.37 ± 5.85 & 45.03 ± 9.91  & 26.43 ± 6.75  & 87.07 ± 1.62 \\
-P2 & Semi-struct.  & Paragraph format      & 161 & \textbf{13.91 ± 8.52} & \textbf{48.95 ± 10.39} & \textbf{29.31 ± 10.43} & \textbf{87.76 ± 2.17} \\
-P3 & Semi-struct.  & Length (120--130 W.)  & 156 & 11.68 ± 8.10 & 45.65 ± 10.00 & 26.90 ± 10.01 & 87.18 ± 2.10 \\
-P4 & Structured    & Length + Content      & 161 & 11.50 ± 8.17 & 46.18 ± 10.16 & 26.80 ± 9.40  & 87.17 ± 2.31 \\
-P5 & Fully struct. & LSCSR*                & 154 & 11.42 ± 7.49 & 45.53 ± 10.63 & 27.15 ± 9.25  & 87.23 ± 2.07 \\
+P1 & Plain         & None                  & 200 & 11.37 ± 5.85 & 45.03 ± 9.91  & 26.43 ± 6.75  & 87.07 ± 1.62 \\
+P2 & Semi-struct.  & Paragraph format      & 150 & \textbf{13.91 ± 8.52} & \textbf{48.95 ± 10.39} & \textbf{29.31 ± 10.43} & \textbf{87.76 ± 2.17} \\
+P3 & Semi-struct.  & Length (120--130 W.)  & 148 & 11.68 ± 8.10 & 45.65 ± 10.00 & 26.90 ± 10.01 & 87.18 ± 2.10 \\
+P4 & Structured    & Length + Content      & 153 & 11.50 ± 8.17 & 46.18 ± 10.16 & 26.80 ± 9.40  & 87.17 ± 2.31 \\
+P5 & Fully struct. & LSCSR*                & 144 & 11.42 ± 7.49 & 45.53 ± 10.63 & 27.15 ± 9.25  & 87.23 ± 2.07 \\
 \bottomrule
 \multicolumn{8}{l}{\footnotesize \textbf{*LSCSR}: Length + Style + Content + Strict Rules.}
 \end{tabular}
@@ -1226,11 +1225,11 @@ P5 & Fully struct. & LSCSR*                & 154 & 11.42 ± 7.49 & 45.53 ± 10.6
 \toprule
 \textbf{ID} & \textbf{Structure} & \textbf{Constraints} & \textbf{Avg. W. Len} & \textbf{BLEU} & \textbf{ROUGE-1} & \textbf{ROUGE-L} & \textbf{BERTScore} \\
 \midrule
-P1 & Plain         & None                  & 199 & 10.77 ± 6.99 & 44.10 ± 11.16 & 25.64 ± 7.61  & 86.76 ± 1.93 \\
-P2 & Semi-struct.  & Paragraph format      & 171 & \textbf{13.37 ± 9.34} & \textbf{46.92 ± 11.92} & \textbf{28.76 ± 10.33} & \textbf{87.49 ± 2.35} \\
-P3 & Semi-struct.  & Length (120--130 W.)  & 154 & 11.76 ± 8.12 & 45.63 ± 11.51 & 26.97 ± 10.05 & 87.14 ± 2.31 \\
-P4 & Structured    & Length + Content      & 155 & 11.56 ± 7.61 & 45.21 ± 11.44 & 26.05 ± 9.08  & 87.14 ± 2.38 \\
-P5 & Fully struct. & LSCSR*                & 150 & 10.53 ± 8.54 & 44.90 ± 11.28 & 26.44 ± 9.50  & 87.04 ± 2.39 \\
+P1 & Plain         & None                  & 194 & 10.77 ± 6.99 & 44.10 ± 11.16 & 25.64 ± 7.61  & 86.76 ± 1.93 \\
+P2 & Semi-struct.  & Paragraph format      & 161 & \textbf{13.37 ± 9.34} & \textbf{46.92 ± 11.92} & \textbf{28.76 ± 10.33} & \textbf{87.49 ± 2.35} \\
+P3 & Semi-struct.  & Length (120--130 W.)  & 145 & 11.76 ± 8.12 & 45.63 ± 11.51 & 26.97 ± 10.05 & 87.14 ± 2.31 \\
+P4 & Structured    & Length + Content      & 147 & 11.56 ± 7.61 & 45.21 ± 11.44 & 26.05 ± 9.08  & 87.14 ± 2.38 \\
+P5 & Fully struct. & LSCSR*                & 141 & 10.53 ± 8.54 & 44.90 ± 11.28 & 26.44 ± 9.50  & 87.04 ± 2.39 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1298,11 +1297,11 @@ Each configuration changes a single decoding parameter relative to the reference
 \toprule
 \textbf{ID} & \textbf{Configuration}	& \textbf{Avg. W. Len}     & \textbf{BLEU} & \textbf{ROUGE-1} & \textbf{ROUGE-L} & \textbf{BERTScore}\\
 \midrule
-C1 & Temp=0.30, \text{top\_p}=0.85, \text{top\_k}=30                & 147 & 10.13 ± 8.55 & 44.79 ± 11.11 & 26.25 ± 10.25 & 87.03 ± 2.34 \\
-C2 & Temp=0.65, \text{top\_p}=0.80, \text{top\_k}=30	            & 141 & 10.85 ± 9.93 & 45.60 ± 11.25 & 26.53 ± 11.22 & 87.25 ± 2.48 \\
-C3 & Temp=0.65, \text{top\_p}=0.85, \text{top\_k}=30	(reference) & 151 & 10.94 ± 8.20 & 45.25 ± 9.96 & \textbf{27.15 ± 9.88} & 87.30 ± 2.20 \\%\textsuperscript{1}
-C4 & Temp=0.65, \text{top\_p}=0.90, \text{top\_k}=30		        & 155 & 10.79 ± 8.13 & 45.28 ± 10.07 & 26.80 ± 10.07 & 87.11 ± 2.28 \\
-C5 & Temp=1.00, \text{top\_p}=0.85, \text{top\_k}=30		        & 152 & \textbf{10.97 ± 8.12} & \textbf{46.57 ± 10.78} & 26.51 ± 9.29 & \textbf{87.31 ± 2.29} \\
+C1 & temp=0.30, \text{top-p}=0.85, \text{top-k}=30                & 141 & 10.13 ± 8.55 & 44.79 ± 11.11 & 26.25 ± 10.25 & 87.03 ± 2.34 \\
+C2 & temp=0.65, \text{top-p}=0.80, \text{top-k}=30	            & 134 & 10.85 ± 9.93 & 45.60 ± 11.25 & 26.53 ± 11.22 & 87.25 ± 2.48 \\
+C3 & temp=0.65, \text{top-p}=0.85, \text{top-k}=30	(reference) & 142 & 10.94 ± 8.20 & 45.25 ± 9.96 & \textbf{27.15 ± 9.88} & 87.30 ± 2.20 \\%\textsuperscript{1}
+C4 & temp=0.65, \text{top-p}=0.90, \text{top-k}=30		        & 148 & 10.79 ± 8.13 & 45.28 ± 10.07 & 26.80 ± 10.07 & 87.11 ± 2.28 \\
+C5 & temp=1.00, \text{top-p}=0.85, \text{top-k}=30		        & 143 & \textbf{10.97 ± 8.12} & \textbf{46.57 ± 10.78} & 26.51 ± 9.29 & \textbf{87.31 ± 2.29} \\
 \bottomrule
 \end{tabular}
 }
@@ -1335,7 +1334,7 @@ C5 vs C3 & 0.04 [-2.10, 2.10] & 1.32 [-0.81, 3.46] & -0.64 [-3.22, 1.92] & 0.00 
 
 As per the results in Table~\ref{tab:decodingresults}, the third configuration (C3) served as the reference, and C1, C2, C4 and C5 were compared with it (Table~\ref{tab:decoding_pvalues}). No decoding configuration differed significantly from C3 on any metric: all Holm-adjusted $p$-values were 1.000, and all 95\% bootstrap confidence intervals included zero.
 Descriptively, C3 (Temp=0.65, top\_p=0.85, top\_k=30) had the highest mean ROUGE-L, and C5 (Temp=1.00) the highest mean BLEU, ROUGE-1 and BERTScore. Raising the temperature from 0.65 to 1.00 changed the mean scores by at most 1.32 points (ROUGE-1; Table~\ref{tab:decoding_pvalues}). 
-All effect sizes were small ($|d_z| \le 0.19$). The average length of the abstracts also changed little between configurations (141--155 words), although length was not tested for significance. 
+All effect sizes were small ($|d_z| \le 0.19$). The average length of the abstracts also changed little between configurations (134--148 words), although length was not tested for significance. 
 This does not show that the configurations are equivalent; with $n = 50$ articles, small differences may not be detectable.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1345,13 +1344,13 @@ This does not show that the configurations are equivalent; with $n = 50$ article
 % Authors should discuss the results and how they can be interpreted from the perspective of previous studies and of the working hypotheses. The findings and their implications should be discussed in the broadest context possible. Future research directions may also be highlighted.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{RAG-based Knowledge Base System}
+\section{RAG-based Knowledge Base}
 \label{sec:KB}
 
-As a proof of concept, we developed a RAG-based KB system (RAG-KBS), in which we index the documents using only their abstracts. This  is a very common approach \cite{aytar2024retrieval} \add{that keeps the index small, with one vector per document instead of many full-text chunks; Subsection~\ref{sec:baselines_results} compares both.}. % NK fix (grammar): "faster and accurate" -> "faster and more accurate"
+As a proof of concept, we developed the RAG-based KB, in which we index the documents using only their abstracts. This  is a very common approach \cite{aytar2024retrieval} \add{that keeps the index small, with one vector per document instead of many full-text chunks; Subsection~\ref{sec:baselines_results} compares both}. % NK fix (grammar): "faster and accurate" -> "faster and more accurate"
 
 \subsection{System Description}
-Developing this RAG-KBS involves two main steps: (i) a RAG pipeline, which involves indexing and knowledge preparation (offline); and (ii) retrieval and generation (online), when end users search for the relevant papers in the VDB from the web interface.
+Developing the KB involves two main steps: (i) a RAG pipeline, which involves indexing and knowledge preparation (offline); and (ii) retrieval and generation (online), when end users search for the relevant papers in the VDB from the web interface.
 
 %\subsection{RAG Pipeline} \subsection{Retrieval and Generation}
 We utilized the LangChain \cite{chase2022langchain} Python library to implement a typical RAG pipeline comprising  the following sub-steps. Figure~\ref{fig:RAG} depicts these sub-steps.
@@ -1372,7 +1371,7 @@ We utilized the LangChain \cite{chase2022langchain} Python library to implement 
     Therefore, we embed those using the \textbf{nomic-embed-text} embedding model.
 % NZ note: nomic-embed-text confirmed for the KB: re-running retrieval with nomic-embed-text reproduced the KB's Hit@1 of 94.2% on the 52 valid questions exactly (Subsection sec:baselines_results).
     
-    \item Store in a Vector Database and Indexing: As defined in \cite{brousseau2025llms}, vector databases are a special type of database designed specifically for storing vectors and the metadata that describes them. This makes them highly effective for storing embeddings. Thus, they are unlike a relational database management system (RDBMS) that operates search using keywords matching. An LLM needs the VDBs to employ semantic search (search by meaning). Furthermore, "they make RAG so much easier to implement" \cite{brousseau2025llms}.  That's why we need to use a VDB with the RAG-KBS. \citet{brousseau2025llms} described several VDBs, including Pinecone, Milvus, Redis and Elastic, FAISS (Facebook AI Similarity Search), USearch, and Elasticsearch. For this work, however, we stored and indexed it locally using ChromaDB because it operates locally with a lightweight setup and fully embedding  without any network call or cloud dependency. % NK note (no change made): ChromaDB cannot be checked from the evaluation files. VP: please confirm.
+    \item Store in a VDB and Indexing: As defined in \cite{brousseau2025llms}, VDBs are a special type of database designed specifically for storing vectors and the metadata that describes them. This makes them highly effective for storing embeddings. Thus, they are unlike a relational database management system (RDBMS) that operates search using keywords matching. An LLM needs the VDBs to employ semantic search (search by meaning). Furthermore, "they make RAG so much easier to implement" \cite{brousseau2025llms}.  That's why we need to use a VDB in the KB. \citet{brousseau2025llms} described several VDBs, including Pinecone, Milvus, Redis and Elastic, FAISS (Facebook AI Similarity Search), USearch, and Elasticsearch. For this work, however, we stored and indexed it locally using ChromaDB because it operates locally with a lightweight setup and fully embedding  without any network call or cloud dependency. % NK note (no change made): ChromaDB cannot be checked from the evaluation files. VP: please confirm. -Already confirmed on the call.
     
     \item Embed the User Query: This should be done using the same embedding model in the previous sub-step (i.e., embed the chunks). Thus, when an end user asks a question or searches for a document, the system must also convert the query into a vector embedding with the same formatting.
     \item Retrieve Relevant Chunks: ChromaDB stored the vector representation of every chunk, which in our case is one abstract per chunk. The user's query was converted into a vector by the same embedding model, and a dense similarity search retrieved the 20 most similar abstracts from the VDB, which were passed, together with their paper identifiers, to the LLM.
@@ -1395,36 +1394,35 @@ We utilized the LangChain \cite{chase2022langchain} Python library to implement 
 
 
 \subsection{Question Generation}
-Before diving into system evaluation using RAGAS, we need to generate the questions and answers (Q\&A) dataset. We randomly selected 80 abstracts out of 200. For each abstract, Meta-Llama-3.1-8B-Instruct (Llama-3.1-8B), which runs locally through Ollama, generates a question, a short reference answer (the ground truth), and the supporting context (i.e., the source abstract itself). The identifier of its source paper was kept for every generated question. We verified that all the 80 stored contexts match their source abstracts exactly. % NK change 3: question-generation model named; workflow and settings referenced
+Before diving into system evaluation using RAGAS, we need to generate the questions and answers (Q\&A) dataset. We randomly selected 80 abstracts out of 200. For each abstract, Meta-Llama-3.1-8B-Instruct (Llama-3.1-8B), which runs locally through Ollama, generates a question, a short reference answer (the original abstracts), and the supporting context (i.e., the source abstract itself). The identifier of its source paper was kept for every generated question. We verified that all the 80 stored contexts match their source abstracts exactly. % NK change 3: question-generation model named; workflow and settings referenced
 The model was instructed to generate questions that can be answered directly using the information in the abstract. 
 The evaluation workflow has been shown in Figure~\ref{fig:rag_eval} and its settings in Table~\ref{tab:rag_eval_setup}.
 
 \subsection{Question Review}
-A human annotator (assisted by an AI tool; every decision was checked by the annotator) reviewed each question and its corresponding ground truth against the source abstract. Two simple rules were applied to determine the final list of questions used for evaluation:
+A human annotator (assisted by an AI tool; every decision was checked by the annotator) reviewed each question and its corresponding original abstracts against the source abstract. Two simple rules were applied to determine the final list of questions used for evaluation:
 
 \begin{itemize}
-    \item Keep a question: A question is retained if it names its topic and its ground truth is supported by the source abstract. Flaws in a generated abstract, such as mixed topics, are not reason enough to remove a question because the abstract serves as the reference document. % NK fix: the rule is that the question names its topic, not that "its name" is supported by the abstract
+    \item Keep a question: A question is retained if it names its topic and its original abstracts is supported by the source abstract. Flaws in a generated abstract, such as mixed topics, are not reason enough to remove a question because the abstract serves as the reference document. % NK fix: the rule is that the question names its topic, not that "its name" is supported by the abstract
     
-    \item Remove a question: A question is removed if its ground truth is wrong, if it is too general to tell which of the 200 abstracts it refers to, or if it is wrongly worded.
+    \item Remove a question: A question is removed if its original abstracts is wrong, if it is too general to tell which of the 200 abstracts it refers to, or if it is wrongly worded.
 \end{itemize}
 
 % NK change 4: what the review did not use, and where the outcome is reported
 % NZ change (R3.5a): annotator did not see ranks or RAG answers
 % NZ change (R3.5a): annotator did not see ranks or RAG answers; retrieval re-run after filtering
-\del{The RAG answers were not considered during the review.}
-\add{Each question was judged only against its source abstract; the retrieval rank of the source abstract and the RAG answer were not shown to the annotator when the decisions were made.} \del{The scores of the kept questions were recalculated from the original RAGAS results; no question was re-run.}\add{After the review, retrieval was re-run for the kept questions; because dense retrieval over the same index is deterministic, the ranks were identical to those of the first run. The RAGAS scores of the kept questions were taken from the original run; no question was regenerated.} The outcome of the review is reported in Subsection~\ref{sec:rag_results}.
+\add{Each question was judged only against its source abstract; the retrieval rank of the source abstract and the RAG answer were not shown to the annotator when the decisions were made.}. \add{After the review, retrieval was re-run for the kept questions; because dense retrieval over the same index is deterministic, the ranks were identical to those of the first run. The RAGAS scores of the kept questions were taken from the original run; no question was regenerated.} The outcome of the review is reported in Subsection~\ref{sec:rag_results}.
 
 \subsection{System Evaluation}
 
-Having described the system and the generation of the evaluation questions, we now evaluate the effectiveness of the RAG-KBS. 
+Having described the system and the generation of the evaluation questions, we now evaluate the effectiveness of the KB. 
 For this purpose, we utilize the Retrieval
 Augmented Generation Assessment (RAGAS) framework \cite{es2024ragas}. Specifically, we use version 0.4.3 of RAGAS for evaluation. 
 As shown in Figure~\ref{fig:RAG-Eval}, the end user sends a query via the FastAPI \cite{lathkar2023getting} web interface. 
-The user query is embedded to vector representation. The remaining sub-steps continue in the background. Finally, the LLM replies with a grounded responses based on the most relevant documents. The RAGAS framework enables us to evaluate the quality of retrieved documents (i.e. the Abstracts in our case), and the grounded LLM response. In our application, rather than implementing RAGAS from scratch, we utilize the RAGAS open-source Python library \cite{ragas2024}. RAGAS offers reference-free evaluation metrics for RAG and LLM applications. However, of the four metrics used here, answer correctness and context recall compare the output with a reference answer. This is why the questions were generated together with their ground truths. These metrics fall into two categories: generation and retrieval metrics. All of these metrics are summarized in Table~\ref{tab:Ragas-Metrics}. % NK change 5: answer correctness and context recall are not reference-free
+The user query is embedded to vector representation. The remaining sub-steps continue in the background. Finally, the LLM replies with a grounded responses based on the most relevant documents. The RAGAS framework enables us to evaluate the quality of retrieved documents (i.e. the Abstracts in our case), and the grounded LLM response. In our application, rather than implementing RAGAS from scratch, we utilize the RAGAS open-source Python library \cite{ragas2024}. RAGAS offers reference-free evaluation metrics for RAG and LLM applications. However, of the four metrics used here, answer correctness and context recall compare the output with a reference answer. This is why the questions were generated together with their original abstractss. These metrics fall into two categories: generation and retrieval metrics. All of these metrics are summarized in Table~\ref{tab:Ragas-Metrics}. % NK change 5: answer correctness and context recall are not reference-free
 
 \begin{figure*}[ht]
 \centering
-\includegraphics[width=0.5\textwidth, height=0.45\textheight]{pdf/RAG-KBS.pdf}
+\includegraphics[width=0.5\textwidth, height=0.45\textheight]{img/RAG-WF.pdf}
 \caption{The retrieval and generation part (online) from user query to grounded response. Note that the model names are subject to change. }
 \label{fig:RAG-Eval}
 \end{figure*}
@@ -1432,11 +1430,11 @@ The user query is embedded to vector representation. The remaining sub-steps con
 % NK fix (typo): "subjective to change" -> "subject to change". NK answer to GN: I cannot see img/RAG-KBS.png; please check that the model names in it match Table rag_eval_setup (questions: Llama 3.1; RAGAS judge: Qwen2.5-14B; RAGAS embeddings: nomic-embed-text).
 
 \begin{itemize}
-    \item Generation Metrics: These metrics include faithfulness and answer correctness. Faithfulness refers to how factually accurate is the generated response with respect to the retrieved context. Whereas answer correctness refers to how well the generated response agrees with the ground truth. 
+    \item Generation Metrics: These metrics include faithfulness and answer correctness. Faithfulness refers to how factually accurate is the generated response with respect to the retrieved context. Whereas answer correctness refers to how well the generated response agrees with the original abstracts. 
     % NK change 6: the evaluation used answer correctness (as in Table Ragas-Metrics), not answer relevance; faithfulness is measured against the retrieved context
     
-    \item Retrieval Metrics: \commentGN{These metrics include context precision and context recall. Context precision measures whether the retrieved contexts that are relevant to the ground truth are ranked near the top of the retrieved list. On the other hand, context recall is meant to answer whether the LLM's retriever can retrieve all the necessary information (or ground-truth evidence) needed to answer a given question.}
-    % NK fix (typo): "weather" -> "whether". NK note (no change made): in RAGAS 0.4 "context relevance" and "context precision" are separate metrics; we calculated context precision only. Consider writing "context precision" here.
+    \item Retrieval Metrics: \commentGN{These metrics include context precision and context recall. Context precision measures whether the retrieved contexts that are relevant to the original abstracts are ranked near the top of the retrieved list. On the other hand, context recall is meant to answer whether the LLM's retriever can retrieve all the necessary information (or ground-truth evidence) needed to answer a given question.}
+    % NK fix (typo): "weather" -> "whether". NK note (no change made): in RAGAS 0.4 "context precision" and "context precision" are separate metrics; we calculated context precision only. Consider writing "context precision" here.
 \end{itemize}
 
 \begin{table}[H]
@@ -1447,11 +1445,11 @@ The user query is embedded to vector representation. The remaining sub-steps con
 \midrule
 Faithfulness & Whether the claims in the answer are supported by the retrieved contexts \\
 \midrule
-Answer correctness & How well the answer agrees with the ground truth \\
+Answer correctness & How well the answer agrees with the original abstracts \\
 \midrule
 Context precision & Whether the relevant contexts are ranked near the top \\
 \midrule
-Context recall & Whether the retrieved contexts contain the information in the ground truth \\
+Context recall & Whether the retrieved contexts contain the information in the original abstracts \\
 \midrule
 \add{Hit@$k$} & \add{Whether the source abstract was retrieved among the top $k$ ($k = 1, 3, 5, 10, 20$)} \\
 \midrule
@@ -1463,7 +1461,7 @@ Context recall & Whether the retrieved contexts contain the information in the g
 
 %%\commentGN{WILL BE DELETED (or ELEVATED) AS QUESTION GENERATION IS MOVED IN 5.2}
 % NK note (no change made): in the evaluated run, the questions were generated by Llama 3.1 and reviewed by a human annotator (Subsection Question Review); LLM-as-a-judge was not used to check the Q&A. If this paragraph is kept, please make it describe earlier attempts only.
-%DEL%\commentRed{In addition, Ragas can automatically generate the questions and their corresponding ground truth answers (Q\&A dataset). For question synthesis prompt we utilized RAGAS's default SingleHopSpecificQuerySynthesizer template to construct factual benchmark question directly from sampled text without any manual additions. For answer generation prompt we used zero shot prompting because the model will not be hallucinated and follow a strict set of rules. We investigated this step based on the abstracts generated by the Llama-3.1-8b model and found it to a very time-consuming process. For instance, generating 10 questions took hours on a development laptop. As an alternative, we first prompted an LLM to generate the questions and answers (i.e., Q\&A). Then, we used the LLM-as-a-judge \cite{gu2026survey} approach to evaluate the quality of the resulting Q\&A. Another alternative for generating the Q\&A is to use Evidently AI platform \cite{evidentlyai}.}
+%DEL%\commentRed{In addition, Ragas can automatically generate the questions and their corresponding original abstracts answers (Q\&A dataset). For question synthesis prompt we utilized RAGAS's default SingleHopSpecificQuerySynthesizer template to construct factual benchmark question directly from sampled text without any manual additions. For answer generation prompt we used zero shot prompting because the model will not be hallucinated and follow a strict set of rules. We investigated this step based on the abstracts generated by the Llama-3.1-8b model and found it to a very time-consuming process. For instance, generating 10 questions took hours on a development laptop. As an alternative, we first prompted an LLM to generate the questions and answers (i.e., Q\&A). Then, we used the LLM-as-a-judge \cite{gu2026survey} approach to evaluate the quality of the resulting Q\&A. Another alternative for generating the Q\&A is to use Evidently AI platform \cite{evidentlyai}.}
 
 % NK note (no change made): Figure~\ref{fig:rag_eval} (Methods) shows the pipeline that was actually executed; it could replace this figure.
 \begin{figure*}[ht]
@@ -1476,12 +1474,12 @@ Context recall & Whether the retrieved contexts contain the information in the g
 % NK change 7: the NK comment below is replaced by final text, which also addresses the Google Colab point
 
 We evaluated the LLM grounded answers using four RAGAS metrics. In particular, we used Qwen2.5-14B (qwen2.5:14b) as the judge model and nomic-embed-text for embeddings. Both models were served by Ollama, and the evaluation was conducted in Google Colab on an NVIDIA Tesla T4 GPU (16~GB) memory, so no paid API was used. All metrics range from 0 to 1, where higher is better. Since every question carries the identifier of its source abstract, we also measured retrieval directly on the 20 stored contexts. For instance, Hit@1 is the share of questions whose source abstract was ranked first, and Hit@20 is the share whose source abstract appeared anywhere in the top 20.
-Figure~\ref{fig:pipeline} summarizes the evaluation pipeline. After the configuration and output paths are set, the 200 generated abstracts are loaded from a CSV file and indexed in a Chroma vector database, one abstract per chunk. The local models are then initialised: Qwen2.5-14B as the judge and nomic-embed-text as the embedding model. Next, Llama-3.1-8B generates one question and a reference answer for each of 80 randomly selected abstracts. For each question, a dense vector search retrieves the 20 most similar abstracts, and Llama-3.1-8B writes an answer grounded in them. RAGAS then scores each answer on faithfulness, answer correctness, context precision and context recall. Finally, every question is validated against its source abstract, which leaves 52 valid questions, and the per-question scores, answers and test set are exported to CSV.
+Figure~\ref{fig:pipeline} summarizes the evaluation pipeline. After the configuration and output paths are set, the 200 generated abstracts are loaded from a CSV file and indexed in ChromaDB, one abstract per chunk. The local models are then initialized: Qwen2.5-14B as the judge and nomic-embed-text as the embedding model. Next, Llama-3.1-8B generates one question and a reference answer for each of 80 randomly selected abstracts. For each question, a dense vector search retrieves the 20 most similar abstracts, and Llama-3.1-8B writes an answer grounded in them. RAGAS then scores each answer on faithfulness, answer correctness, context precision and context recall. Finally, every question is validated against its source abstract, which leaves 52 valid questions, and the per-question scores, answers and test set are exported to CSV.
 
-Following the approach provided by  \citet{aytar2024retrieval}, who focused on ``Context Relevance'', we can also focus on the same metric because the other metrics assess the quality of answers generated using the retrieved context. In our case, however, we consider the RAGAS metrics complementary to each other and report four metrics. 
+Following the approach provided by  \citet{aytar2024retrieval}, who focused on ``context precision'', \del{we can also focus on the same metric because the other metrics assess the quality of answers generated using the retrieved context. In our case, however, we consider the RAGAS metrics complementary to each other and report four metrics.}\add{we also give weight to the quality of the retrieved context. Note that context precision is a separate RAGAS metric that we did not compute; we report context precision instead, together with faithfulness, answer correctness and context recall, because the four metrics complement each other.} 
 %DEL%\ifshowchanges{\color{red}\textbf{[NK: deleted from here]}} \commentRed{(i) a pilot study that uses 50 questions, where the \textit{Qwen2.5-7B-Instruct} and \textit{Llama3.2:3b-Instruct} local models were used for generating the Q\&A dataset and grounded answer responses respectively; This configuration serves as a baseline for dense vector search with some context of lexical grounded text as well since pairing with hybrid retrieval strategy creates a lightweight, computationally efficient pipeline. (ii) the same number of questions,  where the \textit{Qwen2.5-14B-Instruct} and \textit{Llama3.1:8b-Instruct} local models were used to  generate the Q\&A dataset and grounded answer responses respectively;. Pairing with dense vector search this configuration's main purpose was to observe the performance semantic capacity matching. We used consistent hyperparameter setting and temperature = 0 for both the configurations to attain deterministic output. and (iii) a pilot study that uses 20 questions, where the \textit{GPT-4o mini} model was used for generating both Q\&A dataset and grounded answer responses. This enables us to perform a comparative system analysis as well. For the two settings, a sample of 50 questions was generated from 100 randomly selected abstracts on a consistent set of parameter setting.The configurations was selected because of the hardware restrictions and compatibility issues.} {\color{red}\textbf{[NK: to here]}}\fi
 % NK change 8: executed configuration and hyperparameters (answer to GN). NK note for VP: please add the name of the answer-generation LLM, which is not in the files I have.
-The reported evaluation was run once, in a single configuration (Table~\ref{tab:rag_eval_setup}): 80 questions generated by Llama~3.1 from 80 randomly selected abstracts; one abstract per chunk and the top 20 abstracts retrieved per question; RAGAS 0.4.3 with its default metric settings; the judge model Qwen2.5-14B with temperature 0 and at most 4,096 output tokens; and nomic-embed-text embeddings.
+The reported evaluation was run once, in a single configuration (Table~\ref{tab:rag_eval_setup}): 80 questions generated by Llama-3.1-8B from 80 randomly selected abstracts; one abstract per chunk and the top 20 abstracts retrieved per question; RAGAS 0.4.3 with its default metric settings; the judge model Qwen2.5-14B with temperature 0 and at most 4,096 output tokens; and nomic-embed-text embeddings.
 
 
 % NK answer to GN: the three items above are covered by the new Subsection "Evaluation Results" (sec:rag_results) at the end of this section: Table rag_scores gives the scores before and after the human review, and Tables rag_deleted, rag_kept_deleted and rag_examples describe its impact.
@@ -1502,13 +1500,13 @@ The reported evaluation was run once, in a single configuration (Table~\ref{tab:
 % \midrule
 % Faithfulness & 71.67 & 74.94\\
 % Answer Relevance & 52.22  & 69.81\\
-% Context Relevance/ Precision & 52.50  & 37.90\\
+% context precision/ Precision & 52.50  & 37.90\\
 % Context Recall & 62.00 & 52.78\\
 % \bottomrule
 % \end{tabular}
 % \end{table}
 
-%DEL%\commentRed{The reported results in Table~\ref{tab:RagasL} relate to two models \textit{Qwen2.5:7b} and \textit{Qwen2.5:14b} respectively. For the \textit{Qwen2.5:7b} implementation, we used hybrid retriever. Thus, keyword matching was performed effectively hence we observe a solid context relevance/precision and context recall. Faithfulness was moderate,  showing that it was sometimes hallucinated, which costed it the metric score. LLAMA3.2:3b struggled on answer relevancy because of its smaller capabilities. Overall answer correctness is still solid because retrieved answer context helped the system to provide more factually correct answers. For the \textit{Qwen2.5:14b} implementation, we used a dense vector retriever, which added a huge amount of additional noise and irrelevant chunks. Consequently, we observed comparatively lower context relevance/precision and context recall. Since the model's capabilities were increased to \textit{LLAMA3.1:8b}, we noticed a marginal difference in faithfulness and answer relevance. It directly answered the question without any additional or unnecessary statements. Although the LLM was faithful and relevant, it was affected more by the context relevance and recall of the retrieval layer capping the overall answer correctness to just 43.25 \%.}
+%DEL%\commentRed{The reported results in Table~\ref{tab:RagasL} relate to two models \textit{Qwen2.5:7b} and \textit{Qwen2.5:14b} respectively. For the \textit{Qwen2.5:7b} implementation, we used hybrid retriever. Thus, keyword matching was performed effectively hence we observe a solid context precision/precision and context recall. Faithfulness was moderate,  showing that it was sometimes hallucinated, which costed it the metric score. LLAMA3.2:3b struggled on answer relevancy because of its smaller capabilities. Overall answer correctness is still solid because retrieved answer context helped the system to provide more factually correct answers. For the \textit{Qwen2.5:14b} implementation, we used a dense vector retriever, which added a huge amount of additional noise and irrelevant chunks. Consequently, we observed comparatively lower context precision/precision and context recall. Since the model's capabilities were increased to \textit{LLAMA3.1:8b}, we noticed a marginal difference in faithfulness and answer relevance. It directly answered the question without any additional or unnecessary statements. Although the LLM was faithful and relevant, it was affected more by the context precision and recall of the retrieval layer capping the overall answer correctness to just 43.25 \%.}
 
 %DEL% \commentRed{
 %Whereas the reported results in Table~\ref{tab:RagasC} indicate strong grounding quality, with high faithfulness 95.83\% and context recall 90.00\%. These scores suggest that the generated answers are largely supported by the retrieved evidence. Moreover, the scores for context precision 85.35\% and answer relevance 80.70\% are slightly lower. This indicates that the system retrieves useful information. However, some responses contain minor irrelevances or excess context. Overall, the results confirm effective grounding, with the remaining limitations primarily in answer focus and conciseness. In this context, we want to mention that our RAG evaluation was conducted as a proof-of-concept using only 20 automatically generated questions and answers. Therefore, the RAGAS results should be interpreted as an initial validation rather than a comprehensive retrieval benchmark.
@@ -1529,7 +1527,7 @@ The reported evaluation was run once, in a single configuration (Table~\ref{tab:
 % \midrule
 % Answer Relevance & 80.70\\
 % \midrule
-% Context Relevance/ Precision & 85.35\\
+% context precision/ Precision & 85.35\\
 % \midrule
 % Context Recall & 90.00\\
 % \bottomrule
@@ -1637,7 +1635,7 @@ Context recall & 0.753 $\pm$ 0.414 (52) & 0.654 $\pm$ 0.485 (26) & 0.46 \\
 
 \paragraph{Retrieval of the source abstract}
 Across all 80 questions, the source abstract was ranked first for 60 (75.0\%) and retrieved among the top 20 for 64 (80.0\%). For the 52 valid questions, these rates were 94.2\% and 98.1\%; only one valid question (Q52) did not retrieve its source abstract. For the 25 questions that were too general, the source abstract was ranked first for 8 (32.0\%) and retrieved for 10 (40.0\%) (Figure~\ref{fig:rag_results}b). The difference between valid and general questions is significant for both Hit@1 and Hit@20 (Fisher's exact test, $p < 0.001$), which supports H1.
-\add{Table~\ref{tab:hitk} reports retrieval at several depths. When the source abstract was retrieved, it was almost always ranked first or second: only one question retrieved it below rank 3 (rank 6). For the valid questions, Hit@3 already equals Hit@20 (98.1\%), and the mean reciprocal rank (MRR) is 0.962, so the result does not depend on passing 20 of the 200 abstracts to the answer model. Because each question has a single relevant document, nDCG would add little information beyond MRR, and we report MRR only.}
+\add{Table~\ref{tab:hitk} reports retrieval at several depths. When the source abstract was retrieved, it was almost always ranked first or second: only one question retrieved it below rank 3 (rank 6). For the valid questions, Hit@3 already equals Hit@20 (98.1\%), and the MRR is 0.962, so the result does not depend on passing 20 of the 200 abstracts to the answer model. Because each question has a single relevant document, nDCG would add little information beyond MRR, and we report MRR only.}
 
 \begin{table}[H]
 \centering
@@ -1731,7 +1729,7 @@ Q21 & Does the RAG system change space topology with respect to Maxwell's equati
 
 \subsection{Research Summary}\label{sub:summary}
 
-This study generated abstracts for 200 arXiv papers using three small, locally deployed LLMs, indexed the generated abstracts in a RAG-based KB, and evaluated the KB with LLM-generated questions that were validated by a human annotator. Llama-3.1-8B produced the shortest abstracts and the highest scores on all automatic metrics (Table~\ref{tab:allresults}). For the KB, 52 of the 80 generated questions were valid. On these questions, the KB reached a mean faithfulness of 0.892, answer correctness of 0.689, context precision of 0.935 and context recall of 0.753, and it ranked the source abstract first for 94.2\% of the questions (Section~\ref{sec:rag_results}).
+This study generated abstracts for 200 arXiv papers using three local LLMs, indexed the generated abstracts in a RAG-based KB, and evaluated the KB with LLM-generated questions that were validated by a human annotator. Llama-3.1-8B produced the shortest abstracts and the highest scores on all automatic metrics (Table~\ref{tab:allresults}). For the KB, 52 of the 80 generated questions were valid. On these questions, the KB reached a mean faithfulness of 0.892, answer correctness of 0.689, context precision of 0.935 and context recall of 0.753, and it ranked the source abstract first for 94.2\% of the questions (Section~\ref{sec:rag_results}).
 
 \subsection{Interpretation of Findings}\label{sub:interpretation}
 
@@ -1740,7 +1738,7 @@ The main finding of the RAG evaluation is that the quality of the generated ques
 \subsection{Implications}
 \label{sub:implications}
 
-\commentGN{One of the main points of this study is that almost all the experiments were carried out locally since the use of locally served LLMs avoids relying on external API keys for model inference. However, this does not establish a zero data egress \cite{atkinson2026deterministic} or demonstrate a fully institution-hosted deployment. Privacy is therefore a design goal of the proposed system rather than a property measured in our experiments: what the study shows is that every step can run with locally served models and without calls to external model APIs.
+\commentGN{One of the main points of this study is that almost all the experiments were carried out locally since the use of local LLMs avoids relying on external API keys for model inference. However, this does not establish a zero data egress \cite{atkinson2026deterministic} or demonstrate a fully institution-hosted deployment. Privacy is therefore a design goal of the proposed system rather than a property measured in our experiments: what the study shows is that every step can run with locally served models and without calls to external model APIs.
 As described in Subsection~\ref{sub2:exp_pipe}, the RAG evaluation was conducted in a hosted Google Colab environment. Although our current setup demonstrates the feasibility of using locally served models for RAG evaluation, it does not ensure compliance with the strict institutional data governance requirements. Regarding computational cost, generating one abstract took 29.5--54.2~s on a laptop GPU, or 1.6--3.0 hours for all 200 papers depending on the model (Subsection~\ref{sub:comparative}), and scoring one question with the four RAGAS metrics took a median of 3.3 minutes on a single Tesla T4 GPU, about 4.6 hours for all scored questions (Subsection~\ref{sub:rag_cost}). Neither step incurred API fees. Local generation and evaluation are therefore feasible, at the cost of longer run times.}
 
 Firstly, LLM-generated evaluation questions should be validated against their source documents before they are used, and RAGAS scores should be reported on the validated set; otherwise the scores mix the quality of the system with the quality of the test set. Additionally, a question generator that sees one document at a time should be instructed to name the topic of the document in every question, because general questions were the most common error. 
@@ -1753,7 +1751,7 @@ Lastly, generated corpora should be cleaned of introductory text before indexing
 
     \item \textit{Prompt control.} \commentRed{Mixtral-Instruct-7B did not respond to the short prompt and was therefore run with the long prompt, whereas Qwen3-VL-8B was evaluated only with the short prompt (Table~\ref{tab:prompt}). The difference between these two models may therefore partly reflect the prompt. Llama-3.1-8B was evaluated with both prompts and ranked first under each (Tables~\ref{tab:allresults}, \ref{tab:prompt_ablation_50} and~\ref{tab:prompt_ablation_100}).}
 
-    \item \textit{Deployment configuration.} \commentRed{The three models were compared as deployed in LM Studio, not under matched conditions: they differed in quantization (8-bit for Mixtral-Instruct-7B, 4-bit for Qwen3-VL-8B and Llama-3.1-8B; Table~\ref{tab:local_LLMs}), although all three were loaded with the same context length of 32,768 tokens. The model comparison therefore refers to the evaluated deployment configurations rather than to the general capabilities of the model families. Because accuracy losses from quantization tend to grow at lower bit widths~\cite{jin2024comprehensive}, this difference did not favour Llama-3.1-8B.}
+    \item \textit{Deployment configuration.} \commentRed{The three models were compared as deployed in LM Studio, not under matched conditions: they differed in quantization (8-bit for Mixtral-Instruct-7B, 4-bit for Qwen3-VL-8B and Llama-3.1-8B; Table~\ref{tab:local_LLMs}), although all three were loaded with the same context length of 32,768 tokens. The model comparison therefore refers to the evaluated deployment configurations rather than to the general capabilities of the model families. Because accuracy losses from quantization tend to grow at lower bit widths~\cite{jin2024comprehensive}, this difference did not favor Llama-3.1-8B.} The effect of quantization itself was not measured: no model was also run at full precision, so the results do not show how much quality the quantized models lose relative to their full-precision versions.
 
     \item \textit{Choice of Qwen model.} Qwen3-VL-8B is a vision-language model and was used with text input only. A text-only Qwen3 model of the same size, such as Qwen3-8B in non-thinking mode, may perform differently on abstract generation; this was not tested.
         
@@ -1763,7 +1761,7 @@ Lastly, generated corpora should be cleaned of introductory text before indexing
     
       \item \textit{Single configuration.} One \add{end-to-end configuration (one abstract per chunk, top-$k = 20$, one answer-generation model and one judge model) was evaluated with RAGAS; the other indexes were compared on retrieval only (Subsection~\ref{sec:baselines_results}), and hybrid or reranked retrieval was not tested.}
       
-    \item \add{\textit{Question source.} The evaluation questions were generated from the generated abstracts and share their wording, which favours the generated-abstract index in the baseline comparison (Subsection~\ref{sec:baselines_results}); questions generated from the original papers would allow a neutral comparison.}
+    \item \add{\textit{Question source.} The evaluation questions were generated from the generated abstracts and share their wording, which favors the generated-abstract index in the baseline comparison (Subsection~\ref{sec:baselines_results}); questions generated from the original papers would allow a neutral comparison.}
 
     \item \textit{Index source.} \commentRed{The KB was built only from the abstracts of Llama-3.1-8B, the model with the highest summarization scores (Table~\ref{tab:allresults}). Whether higher BLEU, ROUGE and BERTScore values lead to better retrieval was not tested; indexes built from the abstracts of the other two models and evaluated on the same questions would answer this.}
     
@@ -1777,7 +1775,7 @@ Lastly, generated corpora should be cleaned of introductory text before indexing
 
     \item \textit{Question type.} Each question was generated from a single abstract, so all questions are single-hop factual questions. Questions that need several documents or comparisons were not evaluated. \add{Questions with several relevant documents were treated as invalid because each question had a single source document; supporting such information needs would require relevance judgments for several documents per question.}
 
-    \item \textit{Question review.} The questions were reviewed by one annotator, assisted by an AI tool, so inter-annotator agreement could not be measured; a second independent reviewer would make the review more robust.
+  \item \textit{Question review.} The questions were reviewed by one annotator, assisted by an AI tool, so inter-annotator agreement could not be measured\del{; a second independent reviewer would make the review more robust.}\add{. To limit subjectivity, the review followed two written rules (Subsection~5.3), the annotator saw neither the retrieval ranks nor the RAG answers, and every decision is listed per question in the released data so that it can be checked independently. A second independent annotation is left to future work.}
 
     \item \textit{Judge model.} The RAGAS scores come from a single LLM judge (Qwen2.5-14B) with the default RAGAS settings; their agreement with human judgments was not measured. The evaluation was run once, so run-to-run variation was not measured either.
 
@@ -1787,17 +1785,17 @@ Lastly, generated corpora should be cleaned of introductory text before indexing
 
 \subsection{Future work}\label{sub:future}
 
-We plan to (i) extend the evaluation to a larger corpus and more questions; (ii) prompt the question generator to name the topic of each question and to produce multi-hop questions; (iii) have the questions reviewed by several annotators and measure their agreement; (iv) compare the judge scores with human judgments and with other judge models; and (v) \add{generate evaluation questions from the original papers to compare the indexes without favouring the generated abstracts, and} compare \add{further} retrieval configurations, such as \commentRed{\del{dense,} hybrid (BM25 and dense) and reranked retrieval, indexes built from the abstracts of different generation models, and answer-generation models of different sizes on the same validated question set.}
+We plan to (i) extend the evaluation to a larger corpus and more questions; (ii) prompt the question generator to name the topic of each question and to produce multi-hop questions; (iii) have the questions reviewed by several annotators and measure their agreement; (iv) compare the judge scores with human judgments and with other judge models; (v) \add{generate evaluation questions from the original papers to compare the indexes without favoring the generated abstracts, and} compare \add{further} retrieval configurations, such as \commentRed{hybrid (BM25 and dense) and reranked retrieval, indexes built from the abstracts of different generation models, and answer-generation models of different sizes on the same validated question set; and (vi) compare quantization levels of one model (e.g., 4-bit, 8-bit and 16-bit versions of Llama-3.1-8B) on the same articles.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 \label{sec:conclusion}
 %\commentRed{Following IMRaD structure, the Conclusions can be merged with the Discussion!}
-In this study, we implemented a RAG framework for institutional knowledge management using locally served LLMs and evaluated it using the RAGAS evaluation framework. 
+In this study, we implemented a RAG framework for institutional knowledge management using local LLMs and evaluated it using the RAGAS evaluation framework. 
 \commentRed{This research aimed at automating the generation of abstracts to enable semantic search within large, unstructured document repositories without sending the documents to external model providers.} 
-We utilized the LM Studio platform to evaluate three locally deployed models: Mixtral-Instruct-7B, Qwen3-VL-8B, and Llama-3.1-8B on a subset of 200 technical papers from the arXiv dataset. Our methodology involved  three steps: (i) a comparative evaluation of model performance;  (ii) the development of a KB system employing Ollama, Chroma VDB and an abstract-first retrieval approach, and (iii) the evaluation of the KB with RAGAS on LLM-generated questions that were validated against their source abstracts. % NK change 1: third step for the RAG evaluation (reviewer comments 3, 5); "two-steps" -> "three steps" (also removes the wrong hyphen). NK note for VP: please confirm Chroma VDB (see the note in Section KB).
+We utilized the LM Studio platform to evaluate three local LLMs: Mixtral-Instruct-7B, Qwen3-VL-8B, and Llama-3.1-8B on a subset of 200 technical papers from the arXiv dataset. Our methodology involved  three steps: (i) a comparative evaluation of model performance;  (ii) the development of a RAG-based KB using Ollama, ChromaDB and an abstract-first retrieval approach, and (iii) the evaluation of the KB with RAGAS on LLM-generated questions that were validated against their source abstracts. % NK change 1: third step for the RAG evaluation (reviewer comments 3, 5); "two-steps" -> "three steps" (also removes the wrong hyphen). NK note for VP: please confirm ChromaDB (see the note in Section KB).
 
-Our experimental findings showed that, under the deployment configurations used in this study (Table~\ref{tab:local_LLMs}), Llama-3.1-8B \commentTD{outperformed the other evaluated models on BLEU, ROUGE and BERTScore, both on the full set of 200 articles and in each of the three 50-article iterations.}  \commentTD{Furthermore, the ablation studies detected no significant effect of decoding parameters, such as temperature and sampling thresholds, on the quality of the generated abstracts ($n = 50$). A paragraph-formatted prompt gave the largest gains over a plain prompt, significant on ROUGE-1, ROUGE-L and BERTScore for 100 articles, whereas stricter prompts mainly shortened the abstracts.} Overall, these results demonstrate the potential of locally served, quantized LLMs for managing institutional technical documentation. However, further deployment and validation under institutional data-governance requirements are needed before making claims about end-to-end data privacy. With  regard to ITE, following the theoretical and experimental results, the near-term future work will involve transitioning the RAG-KBS from a demonstration phase to a functional implementation on the ITE infrastructure. This implementation will be specifically tailored to automate knowledge management for secure, long-term research projects. % NK fixes (grammar): missing comma after "thresholds"; missing article "a"; "With regards to" -> "With regard to"; sentence fragment ". The" -> ", the"
+Our experimental findings showed that, under the deployment configurations used in this study (Table~\ref{tab:local_LLMs}), Llama-3.1-8B \commentTD{outperformed the other evaluated models on BLEU, ROUGE and BERTScore, both on the full set of 200 articles and in each of the three 50-article iterations.}  \commentTD{Furthermore, the ablation studies detected no significant effect of decoding parameters, such as temperature and sampling thresholds, on the quality of the generated abstracts ($n = 50$). A paragraph-formatted prompt gave the largest gains over a plain prompt, significant on ROUGE-1, ROUGE-L and BERTScore for 100 articles, whereas stricter prompts mainly shortened the abstracts.} Overall, these results demonstrate the potential of locally served, quantized LLMs for managing institutional technical documentation. However, further deployment and validation under institutional data-governance requirements are needed before making claims about end-to-end data privacy. With  regard to ITE, following the theoretical and experimental results, the near-term future work will involve transitioning the KB from a demonstration phase to a functional implementation on the ITE infrastructure. This implementation will be specifically tailored to automate knowledge management for secure, long-term research projects. % NK fixes (grammar): missing comma after "thresholds"; missing article "a"; "With regards to" -> "With regard to"; sentence fragment ". The" -> ", the"
 
 % NK change 2: conclusions of the RAG evaluation (reviewer comments 2, 8, 14, 15)
 The evaluation of the RAG-based KB showed that LLM-generated evaluation questions must be validated before use. Of the 80 questions generated by Llama-3.1-8B, 28 (35.0\%) were invalid, mostly because they were too general to identify their source abstract. The general questions retrieved their source abstract in only 40.0\% of cases, against 98.1\% for the valid questions, and the invalid questions scored significantly lower on faithfulness, answer correctness and context precision. \add{All four RAGAS scores were higher on the validated question set than on all scored questions, most clearly context precision and answer correctness, while context recall changed little; since the KB was not changed, this gain reflects the quality of the test set rather than of the system.} The RAG evaluation used locally served models through Ollama in a Google Colab environment, running on a single Tesla T4 GPU. Scoring took a median of 3.3 minutes per question, with no external model API fees. \add{Compared with indexes of the original abstracts and of the full text, the generated abstracts retrieved the source paper within the top 20 just as reliably, with one vector per document, although their rank-1 advantage is partly due to how the questions were generated.} We therefore recommend that RAG systems evaluated with synthetic questions report their scores on a validated question set.
@@ -1815,7 +1813,9 @@ The evaluation of the RAG-based KB showed that LLM-generated evaluation question
 
 \informedconsent{Not applicable.}
 
-\dataavailability{The dataset used in this study, which is a subset of the arXiv dataset, together with the code, released resources, and experimental artifacts, is publicly available at the following GitHub repository:\\
+\dataavailability{The dataset used in this study, a subset of 200 papers from the arXiv Dataset~\cite{arxivdataset2024}, together with the original abstracts, the abstracts generated by the three local LLMs and the per-article evaluation scores, is publicly available on Kaggle~\cite{hamed2026miniarxiv}:\\
+\url{https://doi.org/10.34740/kaggle/ds/14227681}.\\
+The code, the LM Studio configuration presets and the other experimental artifacts are publicly available in the following GitHub repository:\\
 \url{https://github.com/ohamed/lmstudio}.
 }
 
@@ -1883,10 +1883,10 @@ All the three local models were accessed via the REST API call endpoint on the l
 \paragraph{LM Studio Configuration} The LM Studio configuration presets are JSON files. They are located in the GitHub repository within the \textit{config-presets} folder.
 
 % NK change 1: software and hardware of the RAG evaluation (reviewer comments 3, 6; GN: "The Google Colab point should be addressed")
-\paragraph{RAG Evaluation Setup.} The RAG evaluation (Section~\ref{sec:KB}) did not use LM Studio. The RAGAS scoring was run in Google Colab on an NVIDIA Tesla T4 GPU (15,360 MiB). 
+\paragraph{RAG Evaluation Setup.} The RAG evaluation (Section~\ref{sec:KB}) did not use LM Studio. The RAGAS scoring was run in Google Colab on anNVIDIA Tesla T4 GPU (\del{15,360 MiB}\add{16~GB}).
 The judge model Qwen2.5-14B (qwen2.5:14b) and the embedding model nomic-embed-text were served by Ollama and called through its OpenAI-compatible API alongside  the Python libraries ragas 0.4.3 and OpenAI 1.109.1. 
 The judge used temperature 0 and at most 4,096 output tokens. 
-The four metrics (Faithfulness, AnswerCorrectness, ContextPrecision and ContextRecall) were imported from \texttt{ragas.metrics.collections} and used with their default settings. The evaluation questions were generated with Llama~3.1 (llama3.1), also run through Ollama. Table~\ref{tab:rag_eval_setup} summarizes these settings.
+The four metrics (Faithfulness, AnswerCorrectness, ContextPrecision and ContextRecall) were imported from \texttt{ragas.metrics.collections} and used with their default settings. The evaluation questions were generated with Llama-3.1-8B (\texttt{llama3.1}), also run through Ollama. Table~\ref{tab:rag_eval_setup} summarizes these settings.
 
 \subsection[\appendixname~\thesubsection]{Hugging Face}
 \label{app:sub_hf}
@@ -1964,7 +1964,7 @@ Base the abstract solely on the provided paper content.\\
 \subsection[\appendixname~\thesubsection]{Sample of the Generated Evaluation Questions}
 \label{app:sub_questions}
 
-Table~\ref{tab:app_questions} lists a sample of the 80 questions generated by Llama~3.1 for the RAG evaluation (Section~\ref{sec:KB}). To avoid selecting favourable examples, the sample contains the first 20 questions in the order in which they were generated (Q1--Q20), together with the three questions deleted for reasons other than being too general (Q21, Q32 and Q76). Each question is shown with its reference answer, the rank of its source abstract among the 20 retrieved abstracts, and the outcome of the question review. Questions and reference answers are given as generated.
+Table~\ref{tab:app_questions} lists a sample of the 80 questions generated by Llama-3.1-8B for the RAG evaluation (Section~\ref{sec:KB}). To avoid selecting favorable examples, the sample contains the first 20 questions in the order in which they were generated (Q1--Q20), together with the three questions deleted for reasons other than being too general (Q21, Q32 and Q76). Each question is shown with its reference answer, the rank of its source abstract among the 20 retrieved abstracts, and the outcome of the question review. Questions and reference answers are given as generated.
 
 \begin{table}[H]
 \caption{Sample of the generated evaluation questions. \textbf{Rank}: position of the source abstract among the 20 retrieved abstracts (--: not retrieved).}
