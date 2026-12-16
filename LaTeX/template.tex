@@ -528,7 +528,7 @@ Table~\ref{tab:comparison_recent} positions this study against the closest prior
 
 \section{Materials and Methods}
 \label{sec:methodology}
-This section briefly describes the dataset used, LM Studio, local LLMs, evaluation metrics, and the experimental setup.
+This section describes the dataset, the overall methodology with LM Studio and the local LLMs, the evaluation of the RAG-based KB, the evaluation metrics and the experimental setup.
 
 %Materials and Methods should be described with sufficient details to allow others to replicate and build on published results.
 
@@ -539,7 +539,7 @@ This section briefly describes the dataset used, LM Studio, local LLMs, evaluati
 \label{sec:dataset}
 
 This study utilizes the arXiv Dataset~\citep{arxivdataset2024}, which is publicly available on the Kaggle platform\footnote{https://www.kaggle.com/datasets/Cornell-University/arxiv}. 
-The arXiv Dataset is a repository of more than 1.7 million articles. The dataset, which is updated periodically, consists primarily of a large JSON metadata file (approximately 5 GB) containing key paper details with relevant features such as article titles, authors, categories, abstracts, full-text PDFs, and more. 
+The arXiv Dataset is a repository of more than 1.7 million articles. The dataset, which is updated periodically, consists primarily of a large JSON metadata file (approximately 5~GB) with the title, authors, categories and abstract of each paper; the full-text PDFs are distributed separately. 
 
 \subsubsection{Data Preprocessing and Preparation}
 \label{sec:preprocessing}
@@ -569,14 +569,13 @@ and were submitted to arXiv in April 2007 (identifiers 0704.0002 to 0704.1627). 
 \subsection{Methodology}
 % NK change 3: third stage added for the evaluation (reviewer comments 3, 5)
 In order to develop the RAG-based KB, we divided our work into three main stages: (i) abstract generation, carried out in LM Studio; (ii) a RAG-based KB; and (iii) the evaluation of the KB with validated synthetic questions (Subsection~\ref{sec:rag_eval}).  
-First, we generated the abstracts using three local LLMs. The LLMs are utilized as embedded models within the LM Studio~\footnote{The LM Studio command is typically used to start a local inference server for loaded models, e.g., \textbf{lmstudio serve --port 1234}}, an open-source platform for running LLMs locally. Then, as part of the RAG pipeline, % NK change 4: grammar ("stored to"); reviewer comment 16
-we stored the generated abstracts in the VDB. Finally, end users are capable of retrieving the matching documents from the KB based on a similarity search. Figure~\ref{fig:system_architecture} depicts the KB architecture. 
+First, we generated the abstracts using three local LLMs run in LM Studio\footnote{The LM Studio local server can be started with its command-line tool, e.g., \texttt{lms server start -{}-port 1234}.}, a desktop application for running LLMs locally. Then, as part of the RAG pipeline, we stored the generated abstracts in the VDB. Finally, end users are capable of retrieving the matching documents from the KB based on a similarity search. Figure~\ref{fig:system_architecture} depicts the KB architecture. 
 %%Next, we present the LM Studio and the used local LLMs.
 
 \begin{figure*}[ht]
 \centering
 \includegraphics[width=0.95\textwidth]{img/KB_architecture.png}
-\caption{Architecture of the proposed RAG-based KB, divided into three main stages: processing, generation, and retrieval.}
+\caption{Architecture of the proposed RAG-based KB: data preparation, abstract generation and retrieval. The evaluation of the KB is shown in Figure~\ref{fig:rag_eval}.}
 \label{fig:system_architecture}
 \end{figure*}
 
@@ -588,7 +587,7 @@ we stored the generated abstracts in the VDB. Finally, end users are capable of 
 LM Studio is a robust cross-platform desktop application compatible with macOS, Linux, and Windows. 
 It is designed to enable local execution of LLMs, providing developers and researchers with direct access to advanced model capabilities without depending on remote servers.
 
-At its core, LM Studio functions as an integrated environment for downloading, managing, and running open-source LLMs such as Llama 3.1, Phi-3, and Gemma 2. It supports model quantization, custom inference configurations, and performance optimization for different hardware setups.
+At its core, LM Studio functions as an integrated environment for downloading, managing, and \commentRed{running open-weight LLMs} such as Llama 3.1, Phi-3, and Gemma 2. It supports model quantization, custom inference configurations, and performance optimization for different hardware setups.
 
 %% TODO: OH
 %% Em dash: Parenthetical break!
@@ -612,11 +611,12 @@ These models are summarized in Table~\ref{tab:local_LLMs} for quick reference. M
 Qwen3-VL:8B refers to the format used by local deployment tools like LM Studio and Ollama.
 Although Qwen3-VL-8B is a vision-language model, it received text input only in this study. At the 8B size, it is the instruction-only (non-thinking) Qwen3 release: the text-only Qwen3-8B combines thinking and non-thinking modes in one model, and the instruction-only Qwen3-2507 updates were released only at the 4B, 30B-A3B and 235B-A22B sizes. Its developers report text understanding on par with text-only models; we did not test this for abstract generation (Section~\ref{sub:limitations}).
 % NK change 1: name the model used in the RAG evaluation; reviewer comments 3, 6
-In the RAG evaluation stage, Qwen2.5-14B (qwen2.5:14b), run through Ollama, serves as the judge model of the RAGAS framework (Subsection~\ref{sec:rag_eval}).
 
 \item	Meta-Llama-3.1-8B-Instruct (Llama-3.1-8B): This is an 8B parameters model that belongs to the Llama~3.1 family. Llama-3.1-8B is the official technical name, whereas Ollama refers to it by the tag \texttt{llama3.1:8b}.
 In the RAG evaluation stage, Llama-3.1-8B (\texttt{llama3.1}), run through Ollama, generates the evaluation questions and their reference answers (Subsection~\ref{sec:rag_eval}).
 \end{itemize}
+In the RAG evaluation stage, Qwen2.5-14B (\texttt{qwen2.5:14b}), run through Ollama, serves as the judge model of the RAGAS framework (Subsection~\ref{sec:rag_eval}).
+
 
 \begin{table}[H]
 \centering
@@ -666,14 +666,13 @@ Meta-Llama-3.1-8B-Instruct & Q4\_K\_S & 4 & 8B & About 15 trillion tokens from p
 Our pipelines (abstracts generation and RAG evaluation) are written in Python and are intended to run in a Python development environment with Python \textit{version 3.11.9}, or higher. % NK change 3: execution environment of the RAG evaluation; reviewer comments 3, 12
 
 %\paragraph{Abstracts Generation}
-On the one hand, all of the abstract generation pipelines use zero-shot prompting, as prior work has shown that summarization can be handled with simple prompts and no training examples~\citep{zhang-etal-2024-benchmarking}.  
+All abstract generation pipelines use zero-shot prompting, as prior work has shown that summarization can be handled with simple prompts and no training examples~\citep{zhang-etal-2024-benchmarking}.  
 \commentGN{However, the Mixtral-Instruct-7B pipeline uses the long prompt, because this model was unresponsive to the short prompt. The other two pipelines use the same short prompt (Table~\ref{tab:prompt}), which instructs} the local LLMs to generate an abstract of a specific word length. In our case, we opted for an abstract of 120--130 words, as inspired by the calculated average word length of 125 words. 
 % NK fixes (grammar): "instruct" -> "instructs"; missing articles; "word" -> "words"; "Here in and after" -> "Hereafter"; "include" -> "includes"
 Hereafter, the \textit{average word length} is denoted as (\textbf{Avg. W. Len}). All the generated abstracts are persisted to CSV files (having the header: \textbf{ [\text{paper\_id},  \text{gen\_abstract}]}) for later reference. This includes, among others, evaluating the LLMs using the adopted evaluation metrics (see Subsection~\ref{subsec:eval}).
 %\paragraph{RAG Evaluation}
 
-On the other hand, the abstract generation experiments use local LLMs rather than API keys for external model. However, the RAG evaluation pipeline, runs in Google Colab on an NVIDIA Tesla T4 GPU (Table~\ref{tab:rag_eval_setup}). Therefore, this evaluation environment is not a fully institution-hosted deployment. While the evaluation models were served locally through Ollama within the execution environment, this setup alone does not ensure zero data egress~\cite{atkinson2026deterministic} from the institution.
-Hence, this configuration demonstrates the feasibility of using local LLMs for RAG evaluation. Whereas, the deployment under strict institutional data-governance requirements still requires further verification.
+In contrast to abstract generation, which runs on local hardware without external model APIs, the RAG evaluation pipeline runs in Google Colab on an NVIDIA Tesla T4 GPU (Table~\ref{tab:rag_eval_setup}). This evaluation environment is therefore not a fully institution-hosted deployment. Although the evaluation models were served by Ollama within the execution environment, this setup alone does not ensure zero data egress~\cite{atkinson2026deterministic} from the institution. The configuration thus shows that local LLMs can be used for RAG evaluation, whereas deployment under strict institutional data-governance requirements still requires further verification.
 
 % NK note (no change made, style only): "which proves that" may overstate what one citation shows (e.g., "since prior work shows that"); "irresponsive" is rare, "unresponsive" is more usual.
 
@@ -757,7 +756,7 @@ RAGAS embedding model & nomic-embed-text through Ollama; used by answer correctn
 \midrule
 \add{Retrieval baselines} & \add{Original abstracts; full text without abstract (300-word chunks, 50-word overlap); BM25 on original and generated abstracts; same questions and embedding model; exact search; retrieval only (Hit@$k$, MRR@20).} \\
 \midrule
-Hardware & Google Colab, NVIDIA Tesla T4 GPU (16~GB); all models run locally. \\
+Hardware & Google Colab, NVIDIA Tesla T4 GPU (16~GB); all models served by Ollama within the Colab runtime. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -767,7 +766,7 @@ Hardware & Google Colab, NVIDIA Tesla T4 GPU (16~GB); all models run locally. \\
 \label{sec:metrics}
 
 To assess the quality of the generated outputs, we must select the appropriate evaluation metrics. To do so, we need to determine the broad category of abstract generation in the field of NLP. % NK fixes (typos): "brand" -> "broad"; "filed" -> "field"
- In NLP, automatic abstract generation is typically modeled as a specialized text summarization task, and text summarization itself is widely categorized under natural language generation (text generation) within NLG/NLG-style sequence‑to‑sequence models \citep{becker2024textgenerationsystematicliterature}. Thus, we employ several widely used automatic evaluation metrics in NLG, including BLEU, ROUGE, and BERTScore. These metrics provide complementary perspectives by evaluating both lexical overlap and semantic similarity between the generated text and the reference texts.
+ In natural language processing (NLP), automatic abstract generation is typically treated as a text summarization task, which in turn is a natural language generation (NLG) task~\citep{becker2024textgenerationsystematicliterature}. We therefore use three widely used automatic NLG metrics, BLEU, ROUGE and BERTScore, which together cover lexical overlap and semantic similarity between the generated and the reference texts. Thus, we employ several widely used automatic evaluation metrics in NLG, including BLEU, ROUGE, and BERTScore. These metrics provide complementary perspectives by evaluating both lexical overlap and semantic similarity between the generated text and the reference texts.
 
 \textbf{BLEU (Bilingual Evaluation Understudy)}.
 BLEU measures the n-gram overlap between the generated text and the reference text, providing an estimate of lexical similarity and generation fluency. It is widely used for evaluating machine translation and other text generation tasks~\cite{papineni2002bleu}.
@@ -780,13 +779,13 @@ We report ROUGE-1 (also known as ROUGE-1-F1) and ROUGE-L (aka ROUGE-L-F1), which
 To complement lexical overlap metrics, we also employ BERTScore, which evaluates semantic similarity using contextual embeddings derived from pretrained transformer models. This metric compares token embeddings between generated and reference texts to capture deeper semantic relationships. Following prior work, we report the F1 score as the main evaluation measure \cite{zhang2020bertscore}.
 
 % NK change 1: pointer to the metrics of the RAG evaluation (reviewer comments 3, 6)
-\textbf{RAG evaluation metrics.} The RAG-based KB is evaluated with a separate set of metrics: four metrics of the RAGAS framework~\cite{es2024ragas} (faithfulness, answer correctness, context precision and context recall),as well as the retrieval measures \add{Hit@$k$ ($k = 1, 3, 5, 10, 20$) and MRR}. Since these metrics assess answers to questions rather than generated abstracts, they are described together with the RAG evaluation in Subsection~\ref{sec:rag_eval}.
+\textbf{RAG evaluation metrics.} The RAG-based KB is evaluated with a separate set of metrics: four metrics of the RAGAS framework~\cite{es2024ragas} (faithfulness, answer correctness, context precision and context recall), as well as the retrieval measures \add{Hit@$k$ ($k = 1, 3, 5, 10, 20$) and MRR}. Since these metrics assess answers to questions rather than generated abstracts, they are described together with the RAG evaluation in Subsection~\ref{sub:system_eval}.
 
 %\subsection{Experimental Setup}
 \subsection{LM Studio Configurations}
 %This subsection is dedicated to provide a list of configurations used for LM Studio.
 To make repeating the experiments possible, all the LM Studio configurations were saved as "Presets". In LM Studio, a Preset refers to the way of bundling together a system prompt and other parameters into a single configuration.
-However, the combinations of software and hardware  used to run our experiments are shown in  Appendix~\ref{app:sub_sw_hw}. % NK fixes (typos): "show" -> "shown"; "Apependix" -> "Appendix"
+The software and hardware used to run the experiments are listed in Appendix~\ref{app:sub_sw_hw}.
 % NK change 2: the RAG evaluation used Ollama, not LM Studio (reviewer comments 3, 6)
 The RAG evaluation does not use LM Studio. Rather, its models were run locally through Ollama, with the settings listed in Table~\ref{tab:rag_eval_setup}.
 
@@ -1402,7 +1401,7 @@ A human annotator (assisted by an AI tool; every decision was checked by the ann
 % NZ change (R3.5a): annotator did not see ranks or RAG answers; retrieval re-run after filtering
 \add{Each question was judged only against its source abstract; the retrieval rank of the source abstract and the RAG answer were not shown to the annotator when the decisions were made.}. \add{After the review, retrieval was re-run for the kept questions; because dense retrieval over the same index is deterministic, the ranks were identical to those of the first run. The RAGAS scores of the kept questions were taken from the original run; no question was regenerated.} The outcome of the review is reported in Subsection~\ref{sec:rag_results}.
 
-\subsection{System Evaluation}
+\subsection{System Evaluation} \label{sub:system_eval}
 
 Having described the system and the generation of the evaluation questions, we now evaluate the effectiveness of the KB. 
 For this purpose, we utilize the Retrieval
