@@ -1349,17 +1349,16 @@ We utilized the LangChain \cite{chase2022langchain} Python library to implement 
     Before indexing, the introductory sentences that the model added to its output (e.g., ``Here is a combined abstract\ldots'') were removed (Subsection~\ref{subsec:eval}).
 
     \item Chunk the Documents: 
-    The large documents (i.e. abstracts) are typically split into smaller sections called the "chunks". 
+    Documents are typically split into smaller sections called chunks. 
     Usually, this sub-step employs overlapping chunks because some important information may exist near chunk boundaries. 
     %%\ifshowchanges{\color{red}\textbf{[NK: deleted from here]}} \commentVP{We use \commentRed{recursive character text splitter} with a chunk size of \commentRed{800 (123 - 160 words)} to capture atleast 2 to 4 complete statements and overlap step of \commentRed{150} characters for keeping the consistency in the context across the characters for relation.} {\color{red}\textbf{[NK: to here]}}\fi 
     % NK change 1: the evaluated contexts are whole abstracts. In the RAGAS input, all 1,600 retrieved contexts (80 questions x 20) are complete abstracts, and 1,555 of them are longer than 800 characters, so no 800/150 splitting was applied in the evaluated configuration. VP: if the web system uses a splitter, we can mention it as a deployment option, but not for the evaluation.
     In our implementation, however, the abstracts are short (106--233 words, mean 137.6), so each abstract is stored as a single chunk: no splitting and no overlap are applied.
 
-    \item Embed the Chunks: After splitting the abstracts into smaller chunks, the system must convert each chunk into a format that the LLM can understand mathematically. 
-    Therefore, we embed those using the \textbf{nomic-embed-text} embedding model.
+    \item Embed the Chunks: Each chunk, here one complete abstract, is converted into a vector with the \textbf{nomic-embed-text} embedding model, so that it can be compared with the query by similarity search.
 % NZ note: nomic-embed-text confirmed for the KB: re-running retrieval with nomic-embed-text reproduced the KB's Hit@1 of 94.2% on the 52 valid questions exactly (Subsection sec:baselines_results).
     
-    \item Store in a VDB and Indexing: As defined in \cite{brousseau2025llms}, VDBs are a special type of database designed specifically for storing vectors and the metadata that describes them. This makes them highly effective for storing embeddings. Thus, they are unlike a relational database management system (RDBMS) that operates search using keywords matching. An LLM needs the VDBs to employ semantic search (search by meaning). Furthermore, "they make RAG so much easier to implement" \cite{brousseau2025llms}.  That's why we need to use a VDB in the KB. \citet{brousseau2025llms} described several VDBs, including Pinecone, Milvus, Redis and Elastic, FAISS (Facebook AI Similarity Search), USearch, and Elasticsearch. For this work, however, we stored and indexed it locally using ChromaDB because it operates locally with a lightweight setup and fully embedding  without any network call or cloud dependency. % NK note (no change made): ChromaDB cannot be checked from the evaluation files. VP: please confirm. -Already confirmed on the call.
+    \item Store in a VDB and Indexing: VDBs are databases designed for storing vectors together with the metadata that describes them~\citep{brousseau2025llms}, which makes them well suited to storing embeddings. Unlike a relational database management system (RDBMS), which searches by keyword matching, a VDB supports semantic search, i.e., search by meaning, and ``they make RAG so much easier to implement''~\citep{brousseau2025llms}. \citet{brousseau2025llms} describe several VDBs, including Pinecone, Milvus, Redis, FAISS (Facebook AI Similarity Search), USearch and Elasticsearch. We stored and indexed the embeddings locally in ChromaDB, because it runs with a lightweight local setup and without network calls or cloud dependencies.
     
     \item Embed the User Query: This should be done using the same embedding model in the previous sub-step (i.e., embed the chunks). Thus, when an end user asks a question or searches for a document, the system must also convert the query into a vector embedding with the same formatting.
     \item Retrieve Relevant Chunks: ChromaDB stored the vector representation of every chunk, which in our case is one abstract per chunk. The user's query was converted into a vector by the same embedding model, and a dense similarity search retrieved the 20 most similar abstracts from the VDB, which were passed, together with their paper identifiers, to the LLM.
@@ -1368,9 +1367,9 @@ We utilized the LangChain \cite{chase2022langchain} Python library to implement 
   
     % NK fixes: the query is embedded by the embedding model, not the LLM (see the previous item); "retrieve" -> "retrieved". NK change 2: the evaluation used one configuration, so "for qwen2.5:14b" (Qwen2.5-14B is the RAGAS judge, not part of retrieval) and the hybrid sentence (as GN asked) are deleted; every question has 20 retrieved contexts in the RAGAS input, so "top 3" -> "top 20". NK note for VP: please confirm that the reranker was used in the evaluated run.
     
-    \item Prompt Augmentation: This step is typically based on prompt injection. The retrieved context will be injected into the prompt template, and a new prompt will be augmented and fed to the LLM.
+    \item Prompt Augmentation: The retrieved abstracts are inserted into a prompt template together with the user's query, and the augmented prompt is passed to the LLM.
     
-    \item LLM Response: Finally, the LLM generates a grounded and accurate response, which usually includes a list of documents sorted by their relevance. % NK note (no change made): the evaluation shows that answers are not always accurate (mean answer correctness 0.689 on valid questions, Table rag_scores); "grounded and accurate" could be softened to "grounded".
+    \item LLM Response: Finally, the LLM generates a response grounded in the retrieved abstracts, which usually includes a list of the relevant documents sorted by their relevance.
 \end{itemize}
 
 \begin{figure*}[ht]
@@ -1386,7 +1385,7 @@ Before diving into system evaluation using RAGAS, we need to generate the questi
 The model was instructed to generate questions that can be answered directly using the information in the abstract. 
 The evaluation workflow has been shown in Figure~\ref{fig:rag_eval} and its settings in Table~\ref{tab:rag_eval_setup}.
 
-\subsection{Question Review}
+\subsection{Question Review} \label{sub:question_review}
 A human annotator (assisted by an AI tool; every decision was checked by the annotator) reviewed each question and its reference answer against the source abstract. Two simple rules were applied to determine the final list of questions used for evaluation:
 
 \begin{itemize}
@@ -1398,7 +1397,7 @@ A human annotator (assisted by an AI tool; every decision was checked by the ann
 % NK change 4: what the review did not use, and where the outcome is reported
 % NZ change (R3.5a): annotator did not see ranks or RAG answers
 % NZ change (R3.5a): annotator did not see ranks or RAG answers; retrieval re-run after filtering
-\add{Each question was judged only against its source abstract; the retrieval rank of the source abstract and the RAG answer were not shown to the annotator when the decisions were made.}. \add{After the review, retrieval was re-run for the kept questions; because dense retrieval over the same index is deterministic, the ranks were identical to those of the first run. The RAGAS scores of the kept questions were taken from the original run; no question was regenerated.} The outcome of the review is reported in Subsection~\ref{sec:rag_results}.
+\add{Each question was judged only against its source abstract; the retrieval rank of the source abstract and the RAG answer were not shown to the annotator when the decisions were made}. \add{After the review, retrieval was re-run for the kept questions; because dense retrieval over the same index is deterministic, the ranks were identical to those of the first run. The RAGAS scores of the kept questions were taken from the original run; no question was regenerated.} The outcome of the review is reported in Subsection~\ref{sec:rag_results}.
 
 \subsection{System Evaluation} \label{sub:system_eval}
 
@@ -1406,12 +1405,12 @@ Having described the system and the generation of the evaluation questions, we n
 For this purpose, we utilize the Retrieval
 Augmented Generation Assessment (RAGAS) framework \cite{es2024ragas}. Specifically, we use version 0.4.3 of RAGAS for evaluation. 
 As shown in Figure~\ref{fig:RAG-Eval}, the end user sends a query via the FastAPI \cite{lathkar2023getting} web interface. 
-The user query is embedded to vector representation. The remaining sub-steps continue in the background. Finally, the LLM replies with a grounded responses based on the most relevant documents. The RAGAS framework enables us to evaluate the quality of retrieved documents (i.e. the Abstracts in our case), and the grounded LLM response. In our application, rather than implementing RAGAS from scratch, we utilize the RAGAS open-source Python library \cite{ragas2024}. RAGAS offers reference-free evaluation metrics for RAG and LLM applications. However, of the four metrics used here, answer correctness and context recall compare the output with a reference answer. This is why the questions were generated together with their reference answers. These metrics fall into two categories: generation and retrieval metrics. All of these metrics are summarized in Table~\ref{tab:Ragas-Metrics}. % NK change 5: answer correctness and context recall are not reference-free
+The user query is converted into a vector representation, and the remaining sub-steps run in the background. Finally, the LLM replies with a response grounded in the most relevant documents. The RAGAS framework enables us to evaluate the quality of the retrieved documents (i.e., the abstracts in our case) and of the grounded LLM response. In our application, rather than implementing RAGAS from scratch, we utilize the RAGAS open-source Python library \cite{ragas2024}. RAGAS offers reference-free evaluation metrics for RAG and LLM applications. However, of the four metrics used here, answer correctness and context recall compare the output with a reference answer. This is why the questions were generated together with their reference answers. These metrics fall into two categories: generation and retrieval metrics. All of these metrics are summarized in Table~\ref{tab:Ragas-Metrics}. 
 
 \begin{figure*}[ht]
 \centering
 \includegraphics[width=0.5\textwidth, height=0.45\textheight]{img/RAG-WF.pdf}
-\caption{The retrieval and generation part (online) from user query to grounded response. Note that the model names are subject to change. }
+\caption{The retrieval and generation part (online) from user query to grounded response.}
 \label{fig:RAG-Eval}
 \end{figure*}
 
@@ -1762,7 +1761,7 @@ Lastly, generated corpora should be cleaned of introductory text before indexing
 
     \item \textit{Question type.} Each question was generated from a single abstract, so all questions are single-hop factual questions. Questions that need several documents or comparisons were not evaluated. \add{Questions with several relevant documents were treated as invalid because each question had a single source document; supporting such information needs would require relevance judgments for several documents per question.}
 
-  \item \textit{Question review.} The questions were reviewed by one annotator, assisted by an AI tool, so inter-annotator agreement could not be measured\del{; a second independent reviewer would make the review more robust.}\add{. To limit subjectivity, the review followed two written rules (Subsection~5.3), the annotator saw neither the retrieval ranks nor the RAG answers, and every decision is listed per question in the released data so that it can be checked independently. A second independent annotation is left to future work.}
+  \item \textit{Question review.} The questions were reviewed by one annotator, assisted by an AI tool, so inter-annotator agreement could not be measured\del{; a second independent reviewer would make the review more robust.}\add{. To limit subjectivity, the review followed two written rules (Subsection~\ref{sub:question_review}), the annotator saw neither the retrieval ranks nor the RAG answers, and every decision is listed per question in the released data so that it can be checked independently. A second independent annotation is left to future work.}
 
     \item \textit{Judge model.} The RAGAS scores come from a single LLM judge (Qwen2.5-14B) with the default RAGAS settings; their agreement with human judgments was not measured. The evaluation was run once, so run-to-run variation was not measured either.
 
