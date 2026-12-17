@@ -599,7 +599,7 @@ Our abstract generation experiments were carried out using LM Studio \textit{Ver
 \subsubsection{Local LLMs}
 \label{sub:local_llms}
 \commentRed{The local LLMs generate the abstracts on local hardware, so that the papers do not have to be sent to an external model provider.}
-We implemented several NLP pipelines that call the LM Studio's REST compatible APIs, which are also compatible with the OpenAI API format. Our implementation utilizes the following families of local LLMs to automatically generate abstracts. All of these local LLMs are packaged using the GGUF format. GGUF\footnote{It replaced the older GGML (Georgi Gerganov Machine Learning) format in 2023 and has become the primary format for distributing quantized LLMs.} stands for "GGML Unified Format".
+We implemented several NLP pipelines that call the LM Studio's REST compatible APIs, which are also compatible with the OpenAI API format. Our implementation utilizes the following families of local LLMs to automatically generate abstracts. All of these local LLMs are packaged using the GGUF format. GGUF\footnote{It replaced the older GGML (Georgi Gerganov Machine Learning) format in 2023 and has become the primary format for distributing quantized LLMs.} stands for ``GGML Unified Format''.
 These models are summarized in Table~\ref{tab:local_LLMs} for quick reference. More details, such as the exact model quantizations, are provided in Appendix~\ref{app:sub_sw_hw}. The three models were not run with matched settings. Mixtral-Instruct-7B was used as an 8-bit (Q8) file, whereas Qwen3-VL-8B and Llama-3.1-8B were used as 4-bit files (Q4\_K\_M and Q4\_K\_S, respectively; Table~\ref{tab:local_LLMs}). In LM Studio, the models were loaded with a context length of 32,768 tokens. \commentGN{After cleaning, the \textbf{[body]} texts had a mean length of 4,848 tokens (maximum 43,786). For 2 of the 200 papers, the prompt and the \textbf{[body]} text exceeded the context length; these inputs were truncated by LM Studio to fit the context window, so the models received only part of these papers. The remaining 198 papers were supplied in full. All three models produced an output for each of the 200 papers.}
 \commentRed{However, not all outputs of Mixtral-Instruct-7B were abstracts of the paper: the model frequently responded with commentary on an abstract rather than an abstract. These outputs were kept unchanged and scored as generated.}
 
@@ -784,7 +784,7 @@ To complement lexical overlap metrics, we also employ BERTScore, which evaluates
 %\subsection{Experimental Setup}
 \subsection{LM Studio Configurations}
 %This subsection is dedicated to provide a list of configurations used for LM Studio.
-To make repeating the experiments possible, all the LM Studio configurations were saved as "Presets". In LM Studio, a Preset refers to the way of bundling together a system prompt and other parameters into a single configuration.
+To make repeating the experiments possible, all the LM Studio configurations were saved as ``Presets''. In LM Studio, a Preset refers to the way of bundling together a system prompt and other parameters into a single configuration.
 The software and hardware used to run the experiments are listed in Appendix~\ref{app:sub_sw_hw}.
 % NK change 2: the RAG evaluation used Ollama, not LM Studio (reviewer comments 3, 6)
 The RAG evaluation does not use LM Studio. Rather, its models were run locally through Ollama, with the settings listed in Table~\ref{tab:rag_eval_setup}.
@@ -1166,7 +1166,7 @@ Table~\ref{tab:prompts-design}, in Appendix~\ref{app:sub_prompt_des}, summarizes
     \item P2 (Semi-structured with paragraph formatting): This prompt adds a structural constraint that enforces output generation as one continuous paragraph.
     \item P3 (Semi-structured with length constraint): This prompt adds a quantitative length constraint of 120–130 words.
     \item P4 (Structured with length and content constraints): This prompt adds content coverage directives, which mandate the explicit inclusion of the four standard components of an academic abstract : Background, Methods, Results, and Conclusions.
-    \item P5 (Fully structured with LSCSR constraints): This prompt introduces the LSCSR (Length + Style + Content + Strict Rules) constraints. It also adds negative constraints ("Do NOT include feedback, suggestions, critiques, or numbered lists") and strict single-output directives ("Write ONLY a new formal academic abstract...") to eliminate LLM meta-chatter and preamble noise.  
+    \item P5 (Fully structured with LSCSR constraints): This prompt introduces the LSCSR (Length + Style + Content + Strict Rules) constraints. It also adds negative constraints (``Do NOT include feedback, suggestions, critiques, or numbered lists'') and strict single-output directives (``Write ONLY a new formal academic abstract.'') to eliminate LLM meta-chatter and preamble noise.  
 \end{itemize}
 
 \commentGN{Tables~\ref{tab:prompt_ablation_50} and~\ref{tab:prompt_ablation_100} report the results of the different prompt designs for abstract generation with Llama-3.1-8B on 50 and 100 articles, respectively. The plain prompt P1 served as the baseline and was compared with prompts P2--P5.}
