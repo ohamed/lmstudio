@@ -6,6 +6,7 @@ data/*.json
 data/*.zip
 
 #PDF files
+data/*.csv
 data/pdfs/*.pdf
 data/*.pdf
 
@@ -14,6 +15,7 @@ img/*.png
 
 #Generated CSV files
 output/gen/*.csv
+stats/*.csv
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
