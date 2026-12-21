@@ -8,11 +8,13 @@ data/*.zip
 #PDF files
 data/pdfs/*.pdf
 data/*.pdf
+data/arxiv_csml_body_abstract*.csv
 
 #img folders
 img/*.png
 
 #Generated CSV files
+#stats/*.csv
 output/gen/*.csv
 
 # Byte-compiled / optimized / DLL files
